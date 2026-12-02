@@ -28,7 +28,7 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/responsive.css">
-    <link rel="stylesheet" href="/css/whatsapp-chat.css">
+    <link rel="stylesheet" href="/css/whatsapp-chat.css?v=3.0">
     <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:{brand:{dark:'#0f172a',primary:'#2563eb',hover:'#1d4ed8',light:'#f8fafc',border:'#e2e8f0'}}}}};</script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -1030,8 +1030,8 @@ const copyBtn=document.querySelector('[data-copy-link]');if(copyBtn){copyBtn.add
 const scrollTopBtn=document.getElementById('scrollTop');if(scrollTopBtn){window.addEventListener('scroll',()=>{scrollTopBtn.classList.toggle('is-visible',window.scrollY>500);});scrollTopBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));}
 document.querySelectorAll('[data-newsletter-form]').forEach(form=>{const status=form.querySelector('[data-newsletter-status]');form.addEventListener('submit',e=>{e.preventDefault();if(status){status.textContent='Thanks. You are on the list.';status.className='newsletter-status success';}form.reset();});});
 </script>
-<script src="/js/whatsapp-chat.js" defer></script>
+<script src="/js/whatsapp-chat.js?v=3.0" defer></script>
     <script src="/js/main.min.js" defer></script>
-    <script src="/js/whatsapp-chat.js" defer></script>
+    <script src="/js/whatsapp-chat.js?v=3.0" defer></script>
 </body>
 </html>

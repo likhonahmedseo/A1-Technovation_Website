@@ -794,4 +794,129 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ── ORDER WITH FIVERR & UPWORK 8:2 SMALL POPUP ────────────────── */
+  function initOrderPromoPopup() {
+    // Suppress on the order page itself
+    if (window.location.pathname.includes('order-with-fiverr-and-upwork')) {
+      return;
+    }
+
+    // Clean up legacy permanent dismissal flag if present from previous testing
+    try {
+      if (localStorage.getItem('a1_order_popup_dismissed')) {
+        localStorage.removeItem('a1_order_popup_dismissed');
+      }
+    } catch (e) {}
+    document.cookie = 'a1_order_popup_dismissed=; path=/; max-age=0; SameSite=Lax';
+
+    // Cookie helpers for fallback
+    function getCookie(name) {
+      const match = document.cookie.match(new RegExp('(^|;\\s*)' + name + '=([^;]*)'));
+      return match ? decodeURIComponent(match[2]) : null;
+    }
+
+    function setCookie(name, val, maxAgeSec) {
+      document.cookie = name + '=' + encodeURIComponent(val) + '; path=/; max-age=' + maxAgeSec + '; SameSite=Lax';
+    }
+
+    function getSnoozeCount() {
+      try {
+        const val = localStorage.getItem('a1_order_popup_snooze');
+        if (val !== null) {
+          const parsed = parseInt(val, 10);
+          if (!isNaN(parsed)) return parsed;
+        }
+      } catch (err) {}
+      const cVal = getCookie('a1_order_popup_snooze');
+      if (cVal !== null) {
+        const parsed = parseInt(cVal, 10);
+        if (!isNaN(parsed)) return parsed;
+      }
+      return 0;
+    }
+
+    function setSnoozeCount(count) {
+      try {
+        localStorage.setItem('a1_order_popup_snooze', String(count));
+      } catch (err) {}
+      setCookie('a1_order_popup_snooze', String(count), 31536000);
+    }
+
+    // Check snooze on page load: if > 0, decrement by 1 and suppress on this page
+    const currentSnooze = getSnoozeCount();
+    if (currentSnooze > 0) {
+      setSnoozeCount(currentSnooze - 1);
+      return;
+    }
+
+    setTimeout(() => {
+      // Re-verify snooze in case another tab or action snoozed it
+      if (getSnoozeCount() > 0) return;
+      if (document.getElementById('orderPromoPopup')) return;
+
+      const popup = document.createElement('aside');
+      popup.id = 'orderPromoPopup';
+      popup.className = 'order-promo-popup not-prose';
+      popup.setAttribute('role', 'region');
+      popup.setAttribute('aria-label', 'Order on Fiverr and Upwork');
+      popup.innerHTML = `
+        <div class="popup-icons-wrap" aria-hidden="true">
+          <div class="badge-icon badge-upwork" title="Upwork"><i class="fa-brands fa-upwork"></i></div>
+          <div class="badge-icon badge-fiverr" title="Fiverr"><i class="fas fa-bolt"></i></div>
+        </div>
+        <div class="popup-content">
+          <p class="popup-title">Order on Fiverr &amp; Upwork</p>
+          <p class="popup-sub"><i class="fas fa-shield-halved"></i> 100% Escrow • 18 Gigs</p>
+        </div>
+        <a href="/order-with-fiverr-and-upwork" class="popup-cta-btn" id="orderPopupCta">
+          <span>View Gigs</span> <i class="fas fa-arrow-right"></i>
+        </a>
+        <button class="popup-close-btn" id="closeOrderPopup" aria-label="Cancel and close popup" title="Cancel and close" style="position:absolute;top:-9px;right:-9px;left:auto;width:26px;height:26px;border-radius:50%;background:#ef4444;border:2px solid #ffffff;color:#ffffff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10005;box-shadow:0 4px 14px rgba(0,0,0,0.45);padding:0;outline:none;">
+          <svg viewBox="0 0 24 24" width="13" height="13" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" style="display:block;pointer-events:none;">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      `;
+
+      document.body.appendChild(popup);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          popup.classList.add('active');
+        });
+      });
+
+      const dismissPopup = (e) => {
+        if (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        // Snooze for the next 3 pages
+        setSnoozeCount(3);
+        popup.classList.remove('active');
+        setTimeout(() => {
+          if (popup && popup.parentNode) {
+            popup.parentNode.removeChild(popup);
+          }
+        }, 350);
+      };
+
+      const closeBtn = document.getElementById('closeOrderPopup');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', dismissPopup);
+        closeBtn.addEventListener('touchend', dismissPopup, { passive: false });
+      }
+
+      const ctaBtn = document.getElementById('orderPopupCta');
+      if (ctaBtn) {
+        ctaBtn.addEventListener('click', () => {
+          setSnoozeCount(3);
+        });
+      }
+    }, 2500);
+  }
+
+  initOrderPromoPopup();
+
 });

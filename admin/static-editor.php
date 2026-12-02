@@ -89,6 +89,8 @@ $flash = cms_flash_get();
 
       <div class="se-bar-actions">
         <a href="<?= cms_e(cms_url('admin/static-pages.php')) ?>" class="btn btn-ghost btn-sm"><i class="fas fa-arrow-left"></i> Back</a>
+        <a href="<?= cms_e(cms_url('admin/seo.php#tab-meta')) ?>" target="_blank" class="btn btn-secondary btn-sm" title="Edit Meta Tags in SEO Center"><i class="fas fa-magnifying-glass-chart"></i> SEO</a>
+        <a href="<?= cms_e(cms_url('admin/seo.php#tab-content')) ?>" target="_blank" class="btn btn-secondary btn-sm" title="Analyze Content &amp; Keywords"><i class="fas fa-chart-simple"></i> Analyze</a>
         <a href="<?= cms_e((string) $editingFile['url']) ?>" target="_blank" rel="noopener" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-up-right-from-square"></i> Live</a>
         <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-floppy-disk"></i> Save</button>
       </div>

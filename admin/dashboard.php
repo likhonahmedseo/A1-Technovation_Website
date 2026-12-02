@@ -346,6 +346,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (string) ($_POST['action'] ?? '') =
     }
 }
 
+$seoAudit = function_exists('cms_run_site_seo_audit') ? cms_run_site_seo_audit() : null;
+
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="admin-topbar dashboard-hero">
@@ -451,10 +453,33 @@ require __DIR__ . '/includes/header.php';
 <div class="dashboard-section-head">
   <div>
     <span>Growth Control</span>
-    <h2>SEO, Links, Sitemap, Speed, and AI Search</h2>
+    <h2>SEO Command Center, Sitemap, Speed, and AI Search</h2>
   </div>
-  <a href="<?= cms_e(cms_url('admin/seo.php')) ?>">Open SEO center <i class="fas fa-arrow-right"></i></a>
+  <a href="<?= cms_e(cms_url('admin/seo.php#tab-audit')) ?>">Open SEO Command Center <i class="fas fa-arrow-right"></i></a>
 </div>
+
+<?php if ($seoAudit !== null): ?>
+<article class="admin-card" style="margin-bottom:20px;background:linear-gradient(135deg, #060b18 0%, #0d1526 55%, #172554 100%);color:#f8fafc;border-radius:18px;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px">
+  <div style="display:flex;align-items:center;gap:20px">
+    <div style="width:72px;height:72px;border-radius:50%;border:5px solid <?= $seoAudit['score'] >= 85 ? '#22c55e' : '#f59e0b' ?>;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,0.06)">
+      <strong style="font-size:1.3rem;line-height:1;color:#fff"><?= $seoAudit['score'] ?>%</strong>
+      <span style="font-size:0.65rem;font-weight:700;color:#38bdf8;text-transform:uppercase"><?= $seoAudit['grade'] ?></span>
+    </div>
+    <div>
+      <span class="admin-kicker" style="color:#38bdf8"><i class="fas fa-magnifying-glass-chart"></i> Site-Wide SEO Health</span>
+      <h3 style="margin:2px 0 4px;font-size:1.15rem;color:#fff">Audit Grade: <?= $seoAudit['grade'] ?> (<?= $seoAudit['score'] ?>/100)</h3>
+      <p style="margin:0;font-size:0.82rem;color:#94a3b8">
+        Scanned <?= $seoAudit['counts']['total_pages'] ?> routes · <?= $seoAudit['counts']['passed_checks'] ?> checks passed · <?= $seoAudit['counts']['warning_checks'] ?> warnings · <?= $seoAudit['counts']['critical_checks'] ?> errors
+      </p>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a href="<?= cms_e(cms_url('admin/seo.php#tab-audit')) ?>" class="btn btn-secondary btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.25)"><i class="fas fa-heart-pulse"></i> View Audit Details</a>
+    <a href="<?= cms_e(cms_url('admin/seo.php#tab-meta')) ?>" class="btn btn-secondary btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.25)"><i class="fas fa-pen-to-square"></i> Meta Manager</a>
+    <a href="<?= cms_e(cms_url('admin/seo.php#tab-schema')) ?>" class="btn btn-secondary btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.25)"><i class="fas fa-code"></i> Schema Builder</a>
+  </div>
+</article>
+<?php endif; ?>
 
 <section class="dashboard-feature-grid">
   <article class="admin-card dashboard-feature-card dashboard-issue-card">
@@ -495,7 +520,7 @@ require __DIR__ . '/includes/header.php';
       <div><span>Robots.txt</span><strong><?= $robotsExists ? 'Found' : 'Missing' ?></strong></div>
     </div>
     <div class="dashboard-card-actions">
-      <a href="<?= cms_e(cms_url('admin/seo.php')) ?>" class="admin-btn admin-btn-primary admin-btn-sm"><i class="fas fa-arrows-rotate"></i> Regenerate</a>
+      <a href="<?= cms_e(cms_url('admin/seo.php#tab-sitemap')) ?>" class="admin-btn admin-btn-primary admin-btn-sm"><i class="fas fa-arrows-rotate"></i> Regenerate</a>
       <?php if ($sitemapExists): ?><a href="<?= cms_e(cms_url('sitemap.xml')) ?>" target="_blank" rel="noopener" class="admin-btn admin-btn-outline admin-btn-sm"><i class="fas fa-up-right-from-square"></i> View</a><?php endif; ?>
     </div>
   </article>
@@ -560,7 +585,7 @@ require __DIR__ . '/includes/header.php';
       <div><span>Log Source</span><strong>Server</strong></div>
     </div>
     <div class="dashboard-card-actions">
-      <a href="<?= cms_e(cms_url('admin/seo.php#redirects')) ?>" class="admin-btn admin-btn-primary admin-btn-sm"><i class="fas fa-route"></i> Manage Redirects</a>
+      <a href="<?= cms_e(cms_url('admin/seo.php#tab-redirects')) ?>" class="admin-btn admin-btn-primary admin-btn-sm"><i class="fas fa-route"></i> Manage Redirects</a>
       <a href="<?= cms_e(cms_url('admin/link-checker.php')) ?>" class="admin-btn admin-btn-outline admin-btn-sm"><i class="fas fa-link-slash"></i> Link Audit</a>
     </div>
   </article>

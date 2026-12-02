@@ -512,12 +512,23 @@ require __DIR__ . '/includes/header.php';
 
       <div class="form-grid two-col">
         <div class="field">
-          <label for="meta_title">Meta title</label>
-          <input id="meta_title" type="text" name="meta_title" value="<?= cms_e((string) $editingPost['meta_title']) ?>" />
+          <label for="meta_title" style="display:flex;justify-content:space-between;align-items:center">
+            <span>Meta title</span>
+            <span id="blog_meta_title_count" class="helper-text" style="font-size:0.75rem;margin:0"></span>
+          </label>
+          <input id="meta_title" type="text" name="meta_title" value="<?= cms_e((string) $editingPost['meta_title']) ?>" placeholder="Article Title — 50–60 chars" />
+          <p class="helper-text">Recommended: 50–60 characters. Used as clickable headline in search results.</p>
         </div>
         <div class="field">
-          <label for="meta_description">Meta description</label>
-          <textarea id="meta_description" name="meta_description" style="min-height:110px"><?= cms_e((string) $editingPost['meta_description']) ?></textarea>
+          <label for="meta_description" style="display:flex;justify-content:space-between;align-items:center">
+            <span>Meta description</span>
+            <span id="blog_meta_desc_count" class="helper-text" style="font-size:0.75rem;margin:0"></span>
+          </label>
+          <textarea id="meta_description" name="meta_description" style="min-height:110px" placeholder="Engaging summary for search snippet (120–160 chars)..."><?= cms_e((string) $editingPost['meta_description']) ?></textarea>
+          <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
+            <a href="<?= cms_e(cms_url('admin/seo.php#tab-serp')) ?>" target="_blank" class="btn btn-secondary btn-sm"><i class="fas fa-eye"></i> Google SERP Simulator</a>
+            <a href="<?= cms_e(cms_url('admin/seo.php#tab-content')) ?>" target="_blank" class="btn btn-secondary btn-sm"><i class="fas fa-chart-simple"></i> Content &amp; Keywords</a>
+          </div>
         </div>
       </div>
 
@@ -735,5 +746,25 @@ document.querySelectorAll('[data-toggle-static-featured]').forEach((button) => {
     panel.style.display = panel.style.display === 'none' || panel.style.display === '' ? 'block' : 'none';
   });
 });
+
+// Live Meta Char Counters
+(function() {
+  function attachCounter(inputId, hintId, min, max) {
+    const input = document.getElementById(inputId);
+    const hint = document.getElementById(hintId);
+    if (!input || !hint) return;
+    function update() {
+      const n = input.value.length;
+      hint.textContent = n + ' / ' + max + ' chars';
+      hint.style.color = (n >= min && n <= max) ? '#16a34a' : (n > max ? '#dc2626' : '#d97706');
+      hint.style.fontWeight = '600';
+    }
+    input.addEventListener('input', update);
+    update();
+  }
+  attachCounter('meta_title', 'blog_meta_title_count', 30, 60);
+  attachCounter('meta_description', 'blog_meta_desc_count', 120, 160);
+})();
+
 </script>
 <?php require __DIR__ . '/includes/footer.php'; ?>

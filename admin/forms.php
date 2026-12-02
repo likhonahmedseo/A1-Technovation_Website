@@ -194,13 +194,31 @@ require __DIR__ . '/includes/header.php';
               </label>
               <span class="muted" style="font-size:.8rem"><?= cms_e(cms_format_date((string) $sub['created_at'], 'M j, Y g:i A')) ?> · IP: <?= cms_e((string) $sub['ip_address']) ?></span>
             </div>
-            <form method="post">
-              <input type="hidden" name="_token" value="<?= cms_e(cms_csrf_token()) ?>" />
-              <input type="hidden" name="action" value="delete_submission" />
-              <input type="hidden" name="submission_id" value="<?= (int) $sub['id'] ?>" />
-              <input type="hidden" name="form_id" value="<?= $inboxFormId ?>" />
-              <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this submission?')"><i class="fas fa-trash"></i></button>
-            </form>
+            <div style="display:inline-flex;gap:6px;align-items:center">
+              <?php
+                $detectedEmail = '';
+                $detectedName = '';
+                foreach ($data as $k => $v) {
+                    if (filter_var((string) $v, FILTER_VALIDATE_EMAIL)) {
+                        $detectedEmail = (string) $v;
+                    } elseif (stripos((string) $k, 'name') !== false && $detectedName === '') {
+                        $detectedName = (string) $v;
+                    }
+                }
+              ?>
+              <?php if ($detectedEmail !== ''): ?>
+                <a href="mailto:<?= cms_e($detectedEmail) ?>?subject=<?= cms_e(rawurlencode('Re: Inquiry via ' . (string) ($inboxForm['name'] ?? 'A1 Technovation Form'))) ?>" class="btn btn-primary btn-sm" title="Reply to <?= cms_e($detectedEmail) ?> via Email">
+                  <i class="fas fa-reply"></i> Reply
+                </a>
+              <?php endif; ?>
+              <form method="post" style="display:inline">
+                <input type="hidden" name="_token" value="<?= cms_e(cms_csrf_token()) ?>" />
+                <input type="hidden" name="action" value="delete_submission" />
+                <input type="hidden" name="submission_id" value="<?= (int) $sub['id'] ?>" />
+                <input type="hidden" name="form_id" value="<?= $inboxFormId ?>" />
+                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this submission?')"><i class="fas fa-trash"></i></button>
+              </form>
+            </div>
           </div>
           <dl style="display:grid;grid-template-columns:1fr 2fr;gap:4px 16px">
             <?php foreach ($data as $key => $val): ?>

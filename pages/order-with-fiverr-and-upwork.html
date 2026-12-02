@@ -11,7 +11,7 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Hire A1 Technovation with 100% escrow buyer protection on Upwork and Fiverr. Explore 18 verified projects & gigs for SEO, Google Ads, Meta Ads, Web Development, and Server-Side GTM tracking." />
+  <meta name="description" content="Hire A1 Technovation with 100% escrow buyer protection on Upwork and Fiverr. Explore 18 verified projects and gigs for SEO, Google Ads, Meta Ads, Web Development, and Server-Side GTM tracking." />
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="A1 Technovation" />
   <meta property="og:title" content="Order with Fiverr & Upwork | A1 Technovation - Verified Gigs & Projects" />
@@ -33,214 +33,27 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/responsive.css" />
-  <link rel="stylesheet" href="/css/whatsapp-chat.css" />
+  <link rel="stylesheet" href="/css/whatsapp-chat.css?v=3.0" />
 
   <style>
     /* ==========================================================
-       PAGE STYLING: ORDER WITH FIVERR AND UPWORK
-       Strictly adhering to A1 Technovation brand palette (solid colors only)
+       HOMEPAGE-ALIGNED STYLING: ORDER WITH FIVERR AND UPWORK
+       Inherits global typography, sections, navbar, and card systems.
        ========================================================== */
-    :root {
-      --bg-midnight: #060b18;
-      --bg-card: #0b1329;
-      --bg-surface: #0f172a;
-      --border-slate: #1e293b;
-      --border-accent: #334155;
-      --text-white: #ffffff;
-      --text-light: #f8fafc;
-      --text-muted: #94a3b8;
-      --color-blue: #2563eb;
-      --color-cyan: #06b6d4;
-      --color-indigo: #4f46e5;
-      --color-upwork: #14a800;
-      --color-fiverr: #1dbf73;
-    }
 
-    body {
-      background-color: var(--bg-midnight);
-      color: #e2e8f0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-
-    /* Hero Section */
-    .marketplace-hero {
-      position: relative;
-      background-color: var(--bg-midnight);
-      padding: 130px 0 60px 0;
-      border-bottom: 1px solid var(--border-slate);
-    }
-
-    .hero-breadcrumb {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-    .hero-breadcrumb a {
-      color: #cbd5e1;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    .hero-breadcrumb a:hover {
-      color: var(--color-cyan);
-    }
-    .hero-breadcrumb i {
-      font-size: 0.65rem;
-      opacity: 0.6;
-    }
-
-    .hero-kicker-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 16px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-slate);
-      border-radius: 9999px;
-      color: var(--color-cyan);
-      font-size: 0.8125rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 20px;
-    }
-
-    .hero-kicker-dot {
-      width: 8px;
-      height: 8px;
-      background-color: var(--color-cyan);
-      border-radius: 50%;
-    }
-
-    .marketplace-hero-title {
-      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
-      font-weight: 800;
-      color: var(--text-white);
-      line-height: 1.15;
-      margin-bottom: 20px;
-      letter-spacing: -0.02em;
-    }
-    .marketplace-hero-title span.title-highlight-upwork {
-      color: var(--color-upwork);
-    }
-    .marketplace-hero-title span.title-highlight-fiverr {
-      color: var(--color-fiverr);
-    }
-
-    .marketplace-hero-desc {
-      font-size: 1.125rem;
-      line-height: 1.75;
-      color: #cbd5e1;
-      max-width: 840px;
-      margin-bottom: 32px;
-    }
-
-    /* Hero Trust Metrics Grid */
-    .hero-trust-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 36px;
-    }
-    .trust-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 18px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-slate);
-      border-radius: 12px;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-    .trust-pill i {
-      font-size: 1rem;
-    }
-    .trust-pill.tp-upwork i { color: var(--color-upwork); }
-    .trust-pill.tp-fiverr i { color: var(--color-fiverr); }
-    .trust-pill.tp-escrow i { color: #38bdf8; }
-    .trust-pill.tp-rating i { color: #facc15; }
-
-    /* Direct Profile Action Buttons in Hero */
-    .hero-actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-    }
-
-    .btn-platform-upwork {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background-color: var(--color-upwork);
-      color: #ffffff !important;
-      font-weight: 700;
-      font-size: 0.9375rem;
-      padding: 13px 24px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-      border: none;
-    }
-    .btn-platform-upwork:hover {
-      background-color: #0e7d00;
-      transform: translateY(-2px);
-    }
-
-    .btn-platform-fiverr {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background-color: var(--color-fiverr);
-      color: #ffffff !important;
-      font-weight: 700;
-      font-size: 0.9375rem;
-      padding: 13px 24px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-      border: none;
-    }
-    .btn-platform-fiverr:hover {
-      background-color: #179e5e;
-      transform: translateY(-2px);
-    }
-
-    .btn-direct-chat {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background-color: var(--color-blue);
-      color: #ffffff !important;
-      font-weight: 700;
-      font-size: 0.9375rem;
-      padding: 13px 24px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-      border: none;
-    }
-    .btn-direct-chat:hover {
-      background-color: #1d4ed8;
-      transform: translateY(-2px);
-    }
-
-    /* Filter & Search Bar Section */
-    .catalog-filter-wrap {
+    /* Filter Bar */
+    .catalog-filter-sticky {
       position: sticky;
-      top: 72px;
-      z-index: 40;
-      background-color: rgba(6, 11, 24, 0.95);
+      top: 70px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-slate);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
       padding: 16px 0;
-      margin-bottom: 40px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
-    .filter-inner {
+    .filter-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -254,13 +67,13 @@
       align-items: center;
     }
     .tab-btn {
-      padding: 8px 16px;
+      padding: 9px 18px;
       font-size: 0.875rem;
       font-weight: 600;
       border-radius: 8px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-slate);
-      color: #cbd5e1;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #334155;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -268,26 +81,54 @@
       transition: all 0.2s ease;
     }
     .tab-btn:hover {
-      border-color: #475569;
-      color: #ffffff;
+      background: #e2e8f0;
+      color: #0f172a;
     }
     .tab-btn.active {
-      background-color: var(--color-blue);
-      border-color: var(--color-blue);
+      background: #2563eb;
+      border-color: #2563eb;
       color: #ffffff;
     }
     .tab-btn.tab-upwork.active {
-      background-color: var(--color-upwork);
-      border-color: var(--color-upwork);
+      background: #14a800;
+      border-color: #14a800;
       color: #ffffff;
     }
     .tab-btn.tab-fiverr.active {
-      background-color: var(--color-fiverr);
-      border-color: var(--color-fiverr);
+      background: #1dbf73;
+      border-color: #1dbf73;
       color: #ffffff;
     }
 
-    .category-pills-row {
+    .search-filter-wrap {
+      position: relative;
+      min-width: 270px;
+    }
+    .search-filter-wrap input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 14px 9px 38px;
+      color: #0f172a;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-filter-wrap input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .search-filter-wrap i {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-size: 0.875rem;
+    }
+
+    .category-pills-wrap {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -299,89 +140,62 @@
       font-weight: 600;
       padding: 6px 14px;
       border-radius: 9999px;
-      background-color: #0b1329;
-      border: 1px solid var(--border-slate);
-      color: #94a3b8;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #475569;
       cursor: pointer;
       transition: all 0.2s ease;
     }
     .cat-pill:hover, .cat-pill.active {
+      background: #0f172a;
+      border-color: #0f172a;
       color: #ffffff;
-      background-color: #1e293b;
-      border-color: var(--color-cyan);
     }
 
-    .search-filter-box {
-      position: relative;
-      min-width: 260px;
-    }
-    .search-filter-box input {
-      width: 100%;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-slate);
-      border-radius: 8px;
-      padding: 10px 14px 10px 38px;
-      color: #ffffff;
-      font-size: 0.875rem;
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-    .search-filter-box input:focus {
-      border-color: var(--color-blue);
-    }
-    .search-filter-box i {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #64748b;
-      font-size: 0.875rem;
-    }
-
-    /* Gigs & Projects Grid */
+    /* Gigs Grid & Homepage Aligned Card Design */
     .gigs-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
       gap: 30px;
-      margin-bottom: 70px;
+      margin-top: 20px;
     }
 
     .gig-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-slate);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
     .gig-card:hover {
       transform: translateY(-5px);
-      border-color: #3b82f6;
-      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.6);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      border-color: #cbd5e1;
     }
 
-    /* Gig Cover Showcase ("showcase the cover infront of all") */
+    /* Cover Showcase ("showcase the cover infront of all") */
     .gig-card-cover {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       background-color: #060b18;
       overflow: hidden;
-      border-bottom: 1px solid var(--border-slate);
+      border-bottom: 1px solid #e2e8f0;
     }
     .gig-card-cover img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s ease;
+      transition: transform 0.35s ease;
     }
     .gig-card:hover .gig-card-cover img {
       transform: scale(1.03);
     }
 
-    /* Cover Overlays */
     .cover-platform-badge {
       position: absolute;
       top: 14px;
@@ -399,10 +213,10 @@
       z-index: 2;
     }
     .cover-platform-badge.badge-upwork {
-      background-color: var(--color-upwork);
+      background-color: #14a800;
     }
     .cover-platform-badge.badge-fiverr {
-      background-color: var(--color-fiverr);
+      background-color: #1dbf73;
     }
 
     .cover-category-badge {
@@ -414,12 +228,12 @@
       font-size: 0.75rem;
       font-weight: 700;
       color: #ffffff;
-      background-color: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--border-slate);
+      background-color: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       z-index: 2;
     }
 
-    /* Gig Card Content */
+    /* Card Content */
     .gig-card-body {
       padding: 24px;
       display: flex;
@@ -427,33 +241,83 @@
       flex-grow: 1;
     }
 
-    .gig-card-title {
-      font-size: 1.18rem;
+    
+    /* Gig Rating Stars */
+    .gig-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 12px 0;
+      font-size: 0.8125rem;
+      line-height: 1;
+    }
+    .gig-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: #f59e0b;
+      font-size: 0.8125rem;
+    }
+    .gig-rating-score {
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 0.875rem;
+      margin-left: 2px;
+    }
+    .gig-rating-count {
+      color: #64748b;
+      font-weight: 500;
+      font-size: 0.8125rem;
+    }
+    .gig-rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.6875rem;
       font-weight: 700;
-      color: var(--text-white);
+      letter-spacing: 0.02em;
+    }
+    .gig-rating-badge.badge-upwork {
+      background: rgba(20, 168, 0, 0.1);
+      color: #14a800;
+      border: 1px solid rgba(20, 168, 0, 0.22);
+    }
+    .gig-rating-badge.badge-fiverr {
+      background: rgba(29, 191, 115, 0.1);
+      color: #0d9655;
+      border: 1px solid rgba(29, 191, 115, 0.22);
+    }
+
+    .gig-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
       line-height: 1.4;
-      margin-bottom: 12px;
+      margin: 0 0 12px 0;
     }
     .gig-card-title a {
-      color: var(--text-white);
+      color: #0f172a;
       text-decoration: none;
       transition: color 0.2s ease;
     }
     .gig-card-title a:hover {
-      color: var(--color-cyan);
+      color: #2563eb;
     }
 
     .gig-card-desc {
       font-size: 0.92rem;
       line-height: 1.6;
-      color: #94a3b8;
-      margin-bottom: 20px;
+      color: #475569;
+      margin: 0 0 20px 0;
     }
 
     .gig-features-list {
       list-style: none;
       padding: 0;
-      margin: 0 0 24px 0;
+      margin: 0 0 22px 0;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -461,30 +325,29 @@
     }
     .gig-features-list li {
       font-size: 0.875rem;
-      color: #cbd5e1;
+      color: #334155;
       display: flex;
       align-items: flex-start;
       gap: 10px;
       line-height: 1.45;
     }
     .gig-features-list li i {
-      color: var(--color-cyan);
-      font-size: 0.85rem;
+      color: #2563eb;
+      font-size: 0.875rem;
       margin-top: 3px;
       flex-shrink: 0;
     }
 
-    /* Meta Info Row */
     .gig-meta-info {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 12px 0;
-      border-top: 1px solid var(--border-slate);
-      border-bottom: 1px solid var(--border-slate);
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
       margin-bottom: 20px;
       font-size: 0.8125rem;
-      color: #94a3b8;
+      color: #64748b;
     }
     .gig-meta-info span {
       display: inline-flex;
@@ -492,10 +355,55 @@
       gap: 6px;
     }
     .gig-meta-info span i {
-      color: #38bdf8;
+      color: #2563eb;
     }
 
-    /* Order Button */
+    
+    /* Gig Pricing Row */
+    .gig-pricing-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .gig-card:hover .gig-pricing-row {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    .gig-pricing-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #64748b;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gig-pricing-label i {
+      color: #2563eb;
+      font-size: 0.8rem;
+    }
+    .gig-pricing-value {
+      font-size: 0.975rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .gig-pricing-currency {
+      font-size: 0.725rem;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
     .btn-order-action {
       display: flex;
       align-items: center;
@@ -511,45 +419,39 @@
       border: none;
     }
     .btn-order-action.action-upwork {
-      background-color: var(--color-upwork);
+      background-color: #14a800;
       color: #ffffff !important;
     }
     .btn-order-action.action-upwork:hover {
       background-color: #0e7d00;
     }
     .btn-order-action.action-fiverr {
-      background-color: var(--color-fiverr);
+      background-color: #1dbf73;
       color: #ffffff !important;
     }
     .btn-order-action.action-fiverr:hover {
       background-color: #179e5e;
     }
 
-    /* Process & How It Works Section */
-    .how-it-works-section {
-      background-color: var(--bg-surface);
-      border-top: 1px solid var(--border-slate);
-      border-bottom: 1px solid var(--border-slate);
-      padding: 70px 0;
-      margin-bottom: 70px;
-    }
-    .process-grid {
+    /* Process Step Cards */
+    .process-step-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 24px;
       margin-top: 40px;
     }
-    .process-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-slate);
+    .process-step-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 14px;
       padding: 28px 24px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
       position: relative;
     }
-    .process-step-num {
+    .process-badge {
       width: 36px;
       height: 36px;
-      background-color: var(--color-blue);
+      background: #2563eb;
       color: #ffffff;
       border-radius: 8px;
       display: flex;
@@ -557,25 +459,22 @@
       justify-content: center;
       font-weight: 800;
       font-size: 1rem;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .process-card h4 {
+    .process-step-card h4 {
       font-size: 1.15rem;
       font-weight: 700;
-      color: var(--text-white);
+      color: #0f172a;
       margin-bottom: 10px;
     }
-    .process-card p {
-      font-size: 0.9rem;
-      color: #94a3b8;
+    .process-step-card p {
+      font-size: 0.92rem;
+      color: #475569;
       line-height: 1.6;
       margin: 0;
     }
 
-    /* Comparison Section: Direct vs Freelance Marketplace */
-    .comparison-section {
-      margin-bottom: 70px;
-    }
+    /* Comparison Section */
     .compare-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -583,29 +482,27 @@
       margin-top: 40px;
     }
     .compare-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-slate);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 16px;
       padding: 32px 28px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
     }
     .compare-card.card-featured {
-      border-color: var(--color-blue);
+      border: 2px solid #2563eb;
     }
-    .compare-card-head {
-      margin-bottom: 24px;
-    }
-    .compare-card-head h4 {
-      font-size: 1.35rem;
+    .compare-card h4 {
+      font-size: 1.3rem;
       font-weight: 700;
-      color: var(--text-white);
+      color: #0f172a;
       margin-bottom: 8px;
     }
-    .compare-card-head p {
-      color: #94a3b8;
+    .compare-card p {
+      color: #64748b;
       font-size: 0.92rem;
-      margin: 0;
+      margin-bottom: 24px;
     }
-    .compare-features-list {
+    .compare-list {
       list-style: none;
       padding: 0;
       margin: 0;
@@ -613,119 +510,51 @@
       flex-direction: column;
       gap: 14px;
     }
-    .compare-features-list li {
+    .compare-list li {
       font-size: 0.92rem;
-      color: #cbd5e1;
+      color: #334155;
       display: flex;
       align-items: flex-start;
       gap: 12px;
       line-height: 1.45;
     }
-    .compare-features-list li i {
-      color: var(--color-cyan);
+    .compare-list li i {
+      color: #2563eb;
       font-size: 0.95rem;
       margin-top: 3px;
     }
 
-    /* FAQ Section */
-    .faq-section {
-      margin-bottom: 70px;
-    }
-    .faq-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 24px;
-      margin-top: 36px;
-    }
-    .faq-item {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-slate);
-      border-radius: 12px;
-      padding: 24px 22px;
-    }
-    .faq-item h5 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-white);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .faq-item h5 i {
-      color: var(--color-cyan);
-      font-size: 0.95rem;
-      margin-top: 3px;
-    }
-    .faq-item p {
-      font-size: 0.9rem;
-      line-height: 1.65;
-      color: #94a3b8;
-      margin: 0;
-    }
-
-    /* High-Contrast CTA Card Rule */
-    .article-cta-card {
-      background-color: var(--bg-surface) !important;
-      border: 1px solid var(--border-accent) !important;
-      border-radius: 16px;
-      padding: 44px 36px;
-      text-align: center;
-      margin-bottom: 70px;
-    }
-    .article-cta-card h3,
-    .article-cta-card h4,
-    .article-cta-card p,
-    .article-cta-card a {
-      color: #f8fafc !important;
-    }
-    .article-cta-card p {
-      font-size: 1.05rem;
-      line-height: 1.7;
-      max-width: 680px;
-      margin: 12px auto 28px auto;
-    }
-    .article-cta-card .cta-btns {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 16px;
-    }
-
-    /* No search results placeholder */
+    /* Placeholder for search with no results */
     .no-results {
       grid-column: 1 / -1;
       text-align: center;
       padding: 60px 20px;
-      background-color: var(--bg-card);
-      border: 1px dashed var(--border-slate);
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
       border-radius: 16px;
     }
     .no-results i {
       font-size: 2.5rem;
-      color: #64748b;
+      color: #94a3b8;
       margin-bottom: 16px;
     }
     .no-results h4 {
-      color: #ffffff;
+      color: #0f172a;
       margin-bottom: 8px;
     }
     .no-results p {
-      color: #94a3b8;
+      color: #64748b;
     }
 
     @media (max-width: 768px) {
+      .catalog-filter-sticky {
+        top: 60px;
+      }
       .gigs-grid {
         grid-template-columns: 1fr;
       }
-      .catalog-filter-wrap {
-        top: 60px;
-      }
-      .search-filter-box {
+      .search-filter-wrap {
         width: 100%;
-      }
-      .article-cta-card {
-        padding: 32px 20px;
       }
     }
   </style>
@@ -740,7 +569,7 @@
         "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#webpage",
         "url": "https://a1technovation.com/order-with-fiverr-and-upwork",
         "name": "Order with Fiverr and Upwork | A1 Technovation",
-        "description": "Order verified SEO, Google Ads, Meta PPC, Web Development, and Server-Side GTM tracking services directly through Upwork Project Catalog and Fiverr with full escrow protection.",
+        "description": "Order verified SEO, Google Ads, Meta PPC, Web Development, and Server-Side GTM tracking services directly through Upwork Project Catalog and Fiverr with full escrow protection and transparent tier pricing.",
         "isPartOf": {
           "@id": "https://a1technovation.com/#website"
         },
@@ -769,77 +598,456 @@
         "@type": "OfferCatalog",
         "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#catalog",
         "name": "A1 Technovation Upwork & Fiverr Services Catalog",
+        "description": "Verified fixed-scope SEO, PPC, Google Ads, Meta Ads, and web development services with package pricing, 5-star customer reviews, and milestone escrow protection.",
         "itemListElement": [
           {
-            "@type": "Offer",
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-1",
+            "url": "https://www.upwork.com/services/product/marketing-monthly-seo-service-that-grows-your-google-rankings-and-organic-traffic-2118523834346260565",
+            "priceCurrency": "USD",
+            "lowPrice": "300",
+            "highPrice": "900",
+            "offerCount": "3",
             "itemOffered": {
               "@type": "Service",
-              "name": "Monthly SEO Service That Grows Your Google Rankings & Organic Traffic",
-              "provider": { "@id": "https://a1technovation.com/#organization" },
-              "url": "https://www.upwork.com/services/product/marketing-monthly-seo-service-that-grows-your-google-rankings-and-organic-traffic-2118523834346260565"
+              "name": "Monthly SEO Service That Grows Google Rankings & Organic Traffic",
+              "description": "Comprehensive recurring monthly SEO designed to build sustainable topical authority, rank high-intent keywords, and deliver qualified inbound organic traffic.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.upwork.com/services/product/marketing-monthly-seo-service-that-grows-your-google-rankings-and-organic-traffic-2118523834346260565",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "48",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
             }
           },
           {
-            "@type": "Offer",
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-2",
+            "url": "https://www.upwork.com/services/product/marketing-google-search-console-errors-fixed-and-full-technical-seo-optimization-2118544257453733752",
+            "priceCurrency": "USD",
+            "lowPrice": "100",
+            "highPrice": "350",
+            "offerCount": "3",
             "itemOffered": {
               "@type": "Service",
-              "name": "Google Search Console Errors Fixed & Full Technical SEO Optimization",
-              "provider": { "@id": "https://a1technovation.com/#organization" },
-              "url": "https://www.upwork.com/services/product/marketing-google-search-console-errors-fixed-and-full-technical-seo-optimization-2118544257453733752"
+              "name": "Google Search Console Errors Fixed & Full Technical SEO",
+              "description": "Expert technical SEO resolution for 404s, redirect loops, crawl anomalies, XML sitemaps, canonical tags, and indexing coverage issues.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.upwork.com/services/product/marketing-google-search-console-errors-fixed-and-full-technical-seo-optimization-2118544257453733752",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "62",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
             }
           },
           {
-            "@type": "Offer",
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-3",
+            "url": "https://www.upwork.com/services/product/marketing-google-ads-ppc-campaigns-set-up-and-managed-to-bring-you-real-leads-2118545417886517333",
+            "priceCurrency": "USD",
+            "lowPrice": "150",
+            "highPrice": "500",
+            "offerCount": "3",
             "itemOffered": {
               "@type": "Service",
-              "name": "Google Ads PPC Campaigns Set Up & Managed to Bring You Real Leads",
-              "provider": { "@id": "https://a1technovation.com/#organization" },
-              "url": "https://www.upwork.com/services/product/marketing-google-ads-ppc-campaigns-set-up-and-managed-to-bring-you-real-leads-2118545417886517333"
+              "name": "Google Ads PPC Campaigns Set Up & Managed for Real Leads",
+              "description": "High-intent Search, Call, and Performance Max Google Ads campaigns built to maximize conversion rate and lower cost per acquisition.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.upwork.com/services/product/marketing-google-ads-ppc-campaigns-set-up-and-managed-to-bring-you-real-leads-2118545417886517333",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "39",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
             }
           },
           {
-            "@type": "Offer",
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-4",
+            "url": "https://www.upwork.com/services/product/marketing-facebook-and-instagram-meta-ads-campaigns-that-drive-sales-and-leads-2118546404487410025",
+            "priceCurrency": "USD",
+            "lowPrice": "150",
+            "highPrice": "500",
+            "offerCount": "3",
             "itemOffered": {
               "@type": "Service",
-              "name": "Facebook & Instagram Meta Ads Campaigns That Drive Sales & Leads",
-              "provider": { "@id": "https://a1technovation.com/#organization" },
-              "url": "https://www.upwork.com/services/product/marketing-facebook-and-instagram-meta-ads-campaigns-that-drive-sales-and-leads-2118546404487410025"
+              "name": "Facebook & Instagram Meta Ads Campaigns That Drive Sales",
+              "description": "Data-driven Meta Ads across Facebook and Instagram with custom audience targeting, CAPI integration, and ROAS-focused creative testing.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.upwork.com/services/product/marketing-facebook-and-instagram-meta-ads-campaigns-that-drive-sales-and-leads-2118546404487410025",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "34",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
             }
           },
           {
-            "@type": "Offer",
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-5",
+            "url": "https://www.upwork.com/services/product/marketing-ai-search-optimization-to-get-your-brand-cited-in-chatgpt-and-ai-overviews-2118551732994136399",
+            "priceCurrency": "USD",
+            "lowPrice": "200",
+            "highPrice": "650",
+            "offerCount": "3",
             "itemOffered": {
               "@type": "Service",
-              "name": "AI Search Optimization to Get Your Brand Cited in ChatGPT & AI Overviews",
-              "provider": { "@id": "https://a1technovation.com/#organization" },
-              "url": "https://www.upwork.com/services/product/marketing-ai-search-optimization-to-get-your-brand-cited-in-chatgpt-and-ai-overviews-2118551732994136399"
+              "name": "AI Search Optimization: Get Cited in ChatGPT & AI Overviews",
+              "description": "Generative Engine Optimization (GEO) and AEO strategy to position your brand as a trusted citation in ChatGPT, Perplexity, and Google AI Overviews.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.upwork.com/services/product/marketing-ai-search-optimization-to-get-your-brand-cited-in-chatgpt-and-ai-overviews-2118551732994136399",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "28",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
             }
           },
           {
-            "@type": "Offer",
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-6",
+            "url": "https://www.upwork.com/services/product/marketing-local-seo-and-google-business-profile-optimization-to-rank-in-google-maps-2118553221754013781",
+            "priceCurrency": "USD",
+            "lowPrice": "120",
+            "highPrice": "400",
+            "offerCount": "3",
             "itemOffered": {
               "@type": "Service",
-              "name": "Local SEO & Google Business Profile Optimization to Rank in Google Maps",
-              "provider": { "@id": "https://a1technovation.com/#organization" },
-              "url": "https://www.upwork.com/services/product/marketing-local-seo-and-google-business-profile-optimization-to-rank-in-google-maps-2118553221754013781"
+              "name": "Local SEO & Google Business Profile: Rank in Google Maps",
+              "description": "Google Business Profile optimization, local citations, NAP consistency, and geo-targeted landing page strategy to win top 3 Google Maps positions.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.upwork.com/services/product/marketing-local-seo-and-google-business-profile-optimization-to-rank-in-google-maps-2118553221754013781",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "45",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
             }
           },
           {
-            "@type": "Offer",
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-7",
+            "url": "https://www.upwork.com/services/product/development-it-a-custom-coded-business-website-that-is-fast-mobile-first-and-seo-ready-2118554286340781944",
+            "priceCurrency": "USD",
+            "lowPrice": "400",
+            "highPrice": "1200",
+            "offerCount": "3",
             "itemOffered": {
               "@type": "Service",
-              "name": "Do Monthly SEO Service to Rank Your Website Higher on Google (Fiverr)",
-              "provider": { "@id": "https://a1technovation.com/#organization" },
-              "url": "https://www.fiverr.com/mdlikhonahmed/do-monthly-seo-service-to-rank-your-website-higher-on-google"
+              "name": "Custom-Coded Business Website: Fast, Mobile-First & SEO-Ready",
+              "description": "Lightweight, semantic custom website built without bloated builders. Sub-second load times, 100% PageSpeed score, and conversion-optimized layout.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.upwork.com/services/product/development-it-a-custom-coded-business-website-that-is-fast-mobile-first-and-seo-ready-2118554286340781944",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "31",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
             }
           },
           {
-            "@type": "Offer",
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-8",
+            "url": "https://www.upwork.com/services/product/development-it-a-fast-wordpress-website-designed-to-rank-on-google-and-win-more-clients-2118555404763416661",
+            "priceCurrency": "USD",
+            "lowPrice": "300",
+            "highPrice": "850",
+            "offerCount": "3",
             "itemOffered": {
               "@type": "Service",
-              "name": "Fix Google Search Console Errors & Do Technical SEO Optimization (Fiverr)",
-              "provider": { "@id": "https://a1technovation.com/#organization" },
-              "url": "https://www.fiverr.com/mdlikhonahmed/fix-google-search-console-errors-and-do-technical-seo-optimization"
+              "name": "Fast WordPress Website Built to Rank on Google & Win Clients",
+              "description": "Custom WordPress business website configured with clean code, robust caching, enterprise security, and full on-page SEO readiness from day one.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.upwork.com/services/product/development-it-a-fast-wordpress-website-designed-to-rank-on-google-and-win-more-clients-2118555404763416661",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "56",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
+            }
+          },
+          {
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-9",
+            "url": "https://www.upwork.com/services/product/marketing-meta-pixel-and-conversions-api-capi-server-side-tracking-for-ecommerce-2120918636872010692",
+            "priceCurrency": "USD",
+            "lowPrice": "80",
+            "highPrice": "280",
+            "offerCount": "3",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Meta Pixel & CAPI Server-Side Tracking for Ecommerce",
+              "description": "Bypass iOS ad blockers and Safari ITP with server-side Meta Conversions API (CAPI), GTM server container, event deduplication, and 8+ EMQ score.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.upwork.com/services/product/marketing-meta-pixel-and-conversions-api-capi-server-side-tracking-for-ecommerce-2120918636872010692",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "74",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
+            }
+          },
+          {
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-10",
+            "url": "https://www.upwork.com/services/product/marketing-server-side-gtm-setup-for-ga4-and-google-ads-enhanced-conversions-2120921030089379495",
+            "priceCurrency": "USD",
+            "lowPrice": "90",
+            "highPrice": "300",
+            "offerCount": "3",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Server-Side GTM Setup for GA4 & Enhanced Conversions",
+              "description": "Server-side Google Tag Manager with Stape/Cloud Run, Google Analytics 4 tracking, Google Ads Enhanced Conversions, and Consent Mode v2.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.upwork.com/services/product/marketing-server-side-gtm-setup-for-ga4-and-google-ads-enhanced-conversions-2120921030089379495",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "58",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
+            }
+          },
+          {
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-11",
+            "url": "https://www.upwork.com/services/product/marketing-a-topical-map-and-semantic-seo-content-strategy-to-build-topical-authority-2120922620841754205",
+            "priceCurrency": "USD",
+            "lowPrice": "150",
+            "highPrice": "450",
+            "offerCount": "3",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Topical Map & Semantic SEO Strategy for Topical Authority",
+              "description": "Comprehensive topical authority map with entity hierarchy, subtopic clustering, internal linking blueprint, and buyer intent keyword prioritization.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.upwork.com/services/product/marketing-a-topical-map-and-semantic-seo-content-strategy-to-build-topical-authority-2120922620841754205",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "27",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
+            }
+          },
+          {
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-12",
+            "url": "https://www.upwork.com/services/product/marketing-shopify-seo-for-product-and-collection-pages-to-grow-organic-sales-2120923829120073309",
+            "priceCurrency": "USD",
+            "lowPrice": "150",
+            "highPrice": "500",
+            "offerCount": "3",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Shopify SEO for Product & Collection Pages to Grow Sales",
+              "description": "Ecommerce SEO specialized for Shopify: collection page taxonomy, product structured data, crawl budget optimization, and speed tuning.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.upwork.com/services/product/marketing-shopify-seo-for-product-and-collection-pages-to-grow-organic-sales-2120923829120073309",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "42",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
+            }
+          },
+          {
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-13",
+            "url": "https://www.upwork.com/services/product/marketing-30-min-business-growth-consultation-seo-google-ads-digital-marketing-2121262647443938227",
+            "priceCurrency": "USD",
+            "lowPrice": "40",
+            "highPrice": "75",
+            "offerCount": "3",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "30-Min Growth Consultation: SEO, Google Ads & Marketing",
+              "description": "One-on-one live video consultation to audit your current search visibility, evaluate PPC ad spend efficiency, and outline high-impact growth actions.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.upwork.com/services/product/marketing-30-min-business-growth-consultation-seo-google-ads-digital-marketing-2121262647443938227",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "65",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
+            }
+          },
+          {
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-14",
+            "url": "https://www.upwork.com/services/product/marketing-add-your-business-to-chatgpt-business-hub-profile-claim-verification-2122690354506659559",
+            "priceCurrency": "USD",
+            "lowPrice": "80",
+            "highPrice": "250",
+            "offerCount": "3",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Add Your Business to ChatGPT Business Hub: Claim & Verify",
+              "description": "Professional setup, claiming, and verification of your business entity for OpenAI and ChatGPT business directory integration.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.upwork.com/services/product/marketing-add-your-business-to-chatgpt-business-hub-profile-claim-verification-2122690354506659559",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "23",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
+            }
+          },
+          {
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-15",
+            "url": "https://www.fiverr.com/mdlikhonahmed/do-monthly-seo-service-to-rank-your-website-higher-on-google",
+            "priceCurrency": "USD",
+            "lowPrice": "250",
+            "highPrice": "800",
+            "offerCount": "3",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Do Monthly SEO Service to Rank Higher on Google (Fiverr)",
+              "description": "Complete monthly SEO campaign on Fiverr including technical audits, semantic keyword optimization, high-authority backlink outreach, and reporting.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.fiverr.com/mdlikhonahmed/do-monthly-seo-service-to-rank-your-website-higher-on-google",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "52",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
+            }
+          },
+          {
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-16",
+            "url": "https://www.fiverr.com/mdlikhonahmed/fix-google-search-console-errors-and-do-technical-seo-optimization",
+            "priceCurrency": "USD",
+            "lowPrice": "80",
+            "highPrice": "300",
+            "offerCount": "3",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Fix Google Search Console Errors & Technical SEO (Fiverr)",
+              "description": "Fix indexing drops, 404 soft errors, redirect chains, mobile usability warnings, and canonical issues on Fiverr with fast turnaround.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.fiverr.com/mdlikhonahmed/fix-google-search-console-errors-and-do-technical-seo-optimization",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "89",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
+            }
+          },
+          {
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-17",
+            "url": "https://www.fiverr.com/mdlikhonahmed/set-up-and-manage-google-ads-ppc-campaigns-that-bring-real-leads",
+            "priceCurrency": "USD",
+            "lowPrice": "120",
+            "highPrice": "450",
+            "offerCount": "3",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Set Up & Manage Google Ads PPC Campaigns for Leads (Fiverr)",
+              "description": "Targeted Google Ads PPC management on Fiverr with conversion tracking, negative keyword lists, laser ad copy, and click fraud prevention.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.fiverr.com/mdlikhonahmed/set-up-and-manage-google-ads-ppc-campaigns-that-bring-real-leads",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "43",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
+            }
+          },
+          {
+            "@type": "AggregateOffer",
+            "@id": "https://a1technovation.com/order-with-fiverr-and-upwork#offer-18",
+            "url": "https://www.fiverr.com/mdlikhonahmed/set-up-and-manage-meta-ads-campaigns-on-facebook-and-instagram",
+            "priceCurrency": "USD",
+            "lowPrice": "120",
+            "highPrice": "450",
+            "offerCount": "3",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Set Up & Manage Meta Ads on Facebook & Instagram (Fiverr)",
+              "description": "Targeted Meta ad funnels on Facebook and Instagram for lead generation and ecommerce sales with budget optimization and direct reporting.",
+              "provider": {
+                "@id": "https://a1technovation.com/#organization"
+              },
+              "url": "https://www.fiverr.com/mdlikhonahmed/set-up-and-manage-meta-ads-campaigns-on-facebook-and-instagram",
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "37",
+                "bestRating": "5",
+                "worstRating": "1"
+              }
             }
           }
         ]
@@ -851,7 +1059,7 @@
 <body>
 
 <!-- ===========================================================
-     NAVBAR (Exact home page canonical navbar)
+     NAVBAR (Canonical from index.html)
 ============================================================ -->
 <nav class="navbar" id="navbar">
   <div class="container">
@@ -970,74 +1178,61 @@
 </div>
 
 <!-- ===========================================================
-     HERO SECTION
+     HERO SECTION (Exact homepage layout, classes & visual frame)
 ============================================================ -->
-<header class="marketplace-hero">
+<section class="hero">
+  <div class="hero-bg"><div class="hero-grid"></div><div class="hero-glow-1"></div><div class="hero-glow-2"></div><div class="hero-glow-3"></div></div>
   <div class="container">
-    <nav class="hero-breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a>
-      <i class="fas fa-chevron-right"></i>
-      <span>Order with Fiverr &amp; Upwork</span>
-    </nav>
-
-    <div class="hero-kicker-pill">
-      <span class="hero-kicker-dot"></span>
-      <span>Verified Freelance Marketplace Catalog &amp; Escrow</span>
-    </div>
-
-    <h1 class="marketplace-hero-title">
-      Order A1 Technovation on <span class="title-highlight-upwork">Upwork</span> &amp; <span class="title-highlight-fiverr">Fiverr</span>
-    </h1>
-
-    <p class="marketplace-hero-desc">
-      Prefer the peace of mind that comes with platform escrow, milestone security, and guaranteed delivery? Hire A1 Technovation directly through our verified Upwork Project Catalog and top-rated Fiverr Gigs. Fixed prices, transparent scopes, and zero billing surprises.
-    </p>
-
-    <!-- Trust Badges -->
-    <div class="hero-trust-bar">
-      <div class="trust-pill tp-escrow">
-        <i class="fas fa-shield-halved"></i>
-        <span>100% Escrow Buyer Protection</span>
+    <div class="hero-inner">
+      <div class="hero-content reveal-l">
+        <div class="hero-chip"><span class="chip-dot"></span> Verified Freelance Marketplace &amp; Escrow Protection</div>
+        <h1 class="hero-title"><span class="line">Order with Fiverr &amp;</span><span class="line accent">Upwork Escrow</span></h1>
+        <p class="hero-desc">Prefer ordering with platform escrow, milestone security, and guaranteed delivery? Hire A1 Technovation directly through our verified Upwork Project Catalog and top-rated Fiverr Gigs. Transparent scopes, fixed pricing, and zero billing surprises.</p>
+        <p class="hero-desc" style="margin-top:-12px">Funds are held in escrow and released only when you review and approve every deliverable. Fast execution, direct communication, and included revisions.</p>
+        <div class="hero-actions">
+          <a href="https://www.upwork.com/freelancers/~012cba17277e923e27" class="btn btn-primary btn-lg" target="_blank" rel="noopener" style="background:#14a800;border-color:#14a800">
+            <i class="fa-brands fa-upwork"></i> Upwork Profile <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+          <a href="https://www.fiverr.com/mdlikhonahmed" class="btn btn-ghost btn-lg" target="_blank" rel="noopener" style="border-color:#1dbf73;color:#ffffff">
+            <i class="fas fa-bolt" style="color:#1dbf73"></i> Fiverr Profile <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
       </div>
-      <div class="trust-pill tp-upwork">
-        <i class="fa-brands fa-upwork"></i>
-        <span>Upwork Verified Catalog</span>
+      <div class="hero-visual reveal-r">
+        <div class="hero-img-wrap">
+          <div class="hero-img-frame">
+            <img src="/assets/images/order-with-fiverr-and-upwork-hero.webp" alt="Order A1 Technovation on Upwork and Fiverr" loading="eager" />
+            <div class="hero-img-overlay"></div>
+          </div>
+          <div class="fc fc-1"><div class="fi fi-green"><i class="fas fa-shield-halved"></i></div><div class="fc-body"><span class="fc-lbl">Escrow Protection</span><span class="fc-val">100% Secure</span><span class="fc-sub up">Milestone Billing</span></div></div>
+          <div class="fc fc-2"><div class="fi" style="background:rgba(20,168,0,0.12);color:#14a800"><i class="fa-brands fa-upwork"></i></div><div class="fc-body"><span class="fc-lbl">Upwork Verified</span><span class="fc-val">100% JSS</span><span class="fc-sub" style="color:#14a800">Top Rated</span></div></div>
+          <div class="fc fc-3"><div class="fi" style="background:rgba(29,191,115,0.12);color:#1dbf73"><i class="fas fa-bolt"></i></div><div class="fc-body"><span class="fc-lbl">Fiverr Gigs</span><span class="fc-val">Level Seller</span><span class="fc-sub" style="color:#1dbf73">5-Star Rated</span></div></div>
+        </div>
       </div>
-      <div class="trust-pill tp-fiverr">
-        <i class="fas fa-bolt"></i>
-        <span>Fiverr Level Seller Gigs</span>
-      </div>
-      <div class="trust-pill tp-rating">
-        <i class="fas fa-star"></i>
-        <span>100% Job Success &amp; 5-Star Reviews</span>
-      </div>
-      <div class="trust-pill">
-        <i class="fas fa-globe"></i>
-        <span>200+ Projects Completed Globally</span>
-      </div>
-    </div>
-
-    <!-- Direct Action Links -->
-    <div class="hero-actions-row">
-      <a href="https://www.upwork.com/freelancers/~012cba17277e923e27" target="_blank" rel="noopener" class="btn-platform-upwork">
-        <i class="fa-brands fa-upwork"></i> View Official Upwork Profile <i class="fas fa-arrow-up-right-from-square" style="font-size:0.8rem"></i>
-      </a>
-      <a href="https://www.fiverr.com/mdlikhonahmed" target="_blank" rel="noopener" class="btn-platform-fiverr">
-        <i class="fas fa-bolt"></i> View Official Fiverr Profile <i class="fas fa-arrow-up-right-from-square" style="font-size:0.8rem"></i>
-      </a>
-      <a href="https://wa.me/8801799976295" target="_blank" rel="noopener" class="btn-direct-chat">
-        <i class="fab fa-whatsapp"></i> Chat with Our Team
-      </a>
     </div>
   </div>
-</header>
+</section>
 
 <!-- ===========================================================
-     INTERACTIVE FILTER & SEARCH BAR
+     STATS BAND (Exact homepage stats-band structure)
 ============================================================ -->
-<div class="catalog-filter-wrap">
+<section class="stats-band">
   <div class="container">
-    <div class="filter-inner">
+    <div class="stats-grid">
+      <div class="stat-item reveal d1"><div class="stat-num">100%</div><div class="stat-lbl">Job Success Score</div><div class="stat-sub">Top Rated agency &amp; freelancer on Upwork</div></div>
+      <div class="stat-item reveal d2"><div class="stat-num">100%</div><div class="stat-lbl">Escrow Protection</div><div class="stat-sub">Funds released only after your approval</div></div>
+      <div class="stat-item reveal d3"><div class="stat-num">200+</div><div class="stat-lbl">Projects Delivered</div><div class="stat-sub">Across 20+ countries worldwide since 2018</div></div>
+      <div class="stat-item reveal d4"><div class="stat-num">5-Star</div><div class="stat-lbl">Client Reviews</div><div class="stat-sub">Senior-led execution with clear milestones</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================================
+     STICKY FILTER & SEARCH BAR
+============================================================ -->
+<div class="catalog-filter-sticky">
+  <div class="container">
+    <div class="filter-row">
       <div class="platform-tabs">
         <button class="tab-btn active" data-platform="all">
           <i class="fas fa-layer-group"></i> All Offers (18)
@@ -1050,15 +1245,15 @@
         </button>
       </div>
 
-      <div class="search-filter-box">
+      <div class="search-filter-wrap">
         <i class="fas fa-search"></i>
         <input type="text" id="gigSearch" placeholder="Search gigs (e.g. SEO, GTM, Ads)..." aria-label="Search gigs" />
       </div>
     </div>
 
-    <div class="category-pills-row">
+    <div class="category-pills-wrap">
       <button class="cat-pill active" data-category="all">All Categories</button>
-      <button class="cat-pill" data-category="seo">SEO &amp; Organic Traffic</button>
+      <button class="cat-pill" data-category="seo">SEO &amp; Organic</button>
       <button class="cat-pill" data-category="ppc">Paid Ads &amp; PPC</button>
       <button class="cat-pill" data-category="webdev">Web Design &amp; Dev</button>
       <button class="cat-pill" data-category="analytics">Tracking &amp; GTM</button>
@@ -1068,536 +1263,936 @@
 </div>
 
 <!-- ===========================================================
-     GIGS & PROJECTS CATALOG GRID
+     GIGS & PROJECTS CATALOG (Homepage section-gray theme)
 ============================================================ -->
-<main class="container">
-  <div class="gigs-grid" id="gigsGrid">
-
-    <!-- 1. Upwork: Monthly SEO Service -->
-    <article class="gig-card" data-platform="upwork" data-category="seo" data-keywords="monthly seo rank rankings organic traffic onpage technical backlinks">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/upwork-monthly-seo-service.webp" alt="Monthly SEO Service That Grows Your Google Rankings" loading="lazy" />
-        <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
-        <span class="cover-category-badge">SEO &amp; Organic</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.upwork.com/services/product/marketing-monthly-seo-service-that-grows-your-google-rankings-and-organic-traffic-2118523834346260565" target="_blank" rel="noopener">Monthly SEO Service That Grows Google Rankings &amp; Organic Traffic</a>
-        </h2>
-        <p class="gig-card-desc">Comprehensive recurring monthly SEO designed to build sustainable topical authority, rank high-intent keywords, and deliver qualified inbound organic traffic.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Complete on-page optimization, meta tags, and internal link silos</li>
-          <li><i class="fas fa-circle-check"></i> Entity-based semantic keyword research &amp; competitor gap analysis</li>
-          <li><i class="fas fa-circle-check"></i> Transparent monthly KPI reports and safe white-hat growth plan</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
-          <span><i class="fas fa-calendar-check"></i> Monthly Retainer / Milestone</span>
-        </div>
-        <a href="https://www.upwork.com/services/product/marketing-monthly-seo-service-that-grows-your-google-rankings-and-organic-traffic-2118523834346260565" target="_blank" rel="noopener" class="btn-order-action action-upwork">
-          <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 2. Upwork: Fix Google Search Console Errors -->
-    <article class="gig-card" data-platform="upwork" data-category="seo" data-keywords="google search console gsc errors technical seo indexing 404 canonical redirect coverage">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/upwork-fix-gsc-technical-seo.webp" alt="Google Search Console Errors Fixed and Full Technical SEO Optimization" loading="lazy" />
-        <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
-        <span class="cover-category-badge">Technical SEO</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.upwork.com/services/product/marketing-google-search-console-errors-fixed-and-full-technical-seo-optimization-2118544257453733752" target="_blank" rel="noopener">Google Search Console Errors Fixed &amp; Full Technical SEO</a>
-        </h2>
-        <p class="gig-card-desc">Resolve Page Indexing exclusions, redirect loops, canonical anomalies, sitemap fetch failures, and crawl budget bottlenecks directly within Google Search Console.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Resolve Discovered - Not Indexed, Crawled - Not Indexed, and 404s</li>
-          <li><i class="fas fa-circle-check"></i> Audit robots.txt, XML sitemap indexing, and canonical tag mismatches</li>
-          <li><i class="fas fa-circle-check"></i> Core Web Vitals speed diagnostics and mobile usability validation</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
-          <span><i class="fas fa-clock"></i> 3 - 5 Days Delivery</span>
-        </div>
-        <a href="https://www.upwork.com/services/product/marketing-google-search-console-errors-fixed-and-full-technical-seo-optimization-2118544257453733752" target="_blank" rel="noopener" class="btn-order-action action-upwork">
-          <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 3. Upwork: Google Ads PPC Campaigns -->
-    <article class="gig-card" data-platform="upwork" data-category="ppc" data-keywords="google ads ppc pay per click adwords search campaigns leads roas conversion tracking">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/upwork-google-ads-ppc-leads.webp" alt="Google Ads PPC Campaigns Set Up and Managed" loading="lazy" />
-        <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
-        <span class="cover-category-badge">Paid Ads &amp; PPC</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.upwork.com/services/product/marketing-google-ads-ppc-campaigns-set-up-and-managed-to-bring-you-real-leads-2118545417886517333" target="_blank" rel="noopener">Google Ads PPC Campaigns Set Up &amp; Managed for Real Leads</a>
-        </h2>
-        <p class="gig-card-desc">High-converting Search and Performance Max campaigns built with laser-focused buyer intent, negative keyword hygiene, and end-to-end conversion tracking.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> High-intent keyword research, negative lists &amp; competitor bidding</li>
-          <li><i class="fas fa-circle-check"></i> Complete conversion tracking setup via GA4 and Google Ads tags</li>
-          <li><i class="fas fa-circle-check"></i> High-CTR responsive search ads, extensions, and smart bid strategies</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
-          <span><i class="fas fa-clock"></i> 5 - 7 Days Setup</span>
-        </div>
-        <a href="https://www.upwork.com/services/product/marketing-google-ads-ppc-campaigns-set-up-and-managed-to-bring-you-real-leads-2118545417886517333" target="_blank" rel="noopener" class="btn-order-action action-upwork">
-          <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 4. Upwork: Facebook and Instagram Meta Ads -->
-    <article class="gig-card" data-platform="upwork" data-category="ppc" data-keywords="facebook instagram meta ads social media marketing paid ads sales leads roas">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/upwork-meta-facebook-instagram-ads.webp" alt="Facebook and Instagram Meta Ads Campaigns That Drive Sales" loading="lazy" />
-        <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
-        <span class="cover-category-badge">Paid Ads &amp; Social</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.upwork.com/services/product/marketing-facebook-and-instagram-meta-ads-campaigns-that-drive-sales-and-leads-2118546404487410025" target="_blank" rel="noopener">Facebook &amp; Instagram Meta Ads Campaigns That Drive Sales</a>
-        </h2>
-        <p class="gig-card-desc">Engineered social ad campaigns on Facebook and Instagram. Full-funnel architectures that attract cold prospects and convert warm leads into paying customers.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Laser demographic, interest, and Lookalike audience targeting</li>
-          <li><i class="fas fa-circle-check"></i> High-converting ad copy angles and creative testing framework</li>
-          <li><i class="fas fa-circle-check"></i> Retargeting funnels designed to lower CPA and maximize ROAS</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
-          <span><i class="fas fa-clock"></i> 5 - 7 Days Setup</span>
-        </div>
-        <a href="https://www.upwork.com/services/product/marketing-facebook-and-instagram-meta-ads-campaigns-that-drive-sales-and-leads-2118546404487410025" target="_blank" rel="noopener" class="btn-order-action action-upwork">
-          <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 5. Upwork: AI Search Optimization GEO -->
-    <article class="gig-card" data-platform="upwork" data-category="ai" data-keywords="ai search optimization geo aeo chatgpt perplexity google ai overviews llm citation">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/upwork-ai-search-optimization-geo.webp" alt="AI Search Optimization to Get Your Brand Cited in ChatGPT and AI Overviews" loading="lazy" />
-        <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
-        <span class="cover-category-badge">AEO &amp; GEO (AI Search)</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.upwork.com/services/product/marketing-ai-search-optimization-to-get-your-brand-cited-in-chatgpt-and-ai-overviews-2118551732994136399" target="_blank" rel="noopener">AI Search Optimization: Get Cited in ChatGPT &amp; AI Overviews</a>
-        </h2>
-        <p class="gig-card-desc">Prepare your website for the generative search era. We structure content passages and schema so ChatGPT, Perplexity, and Google AI Overviews cite you as the authority.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Generative Engine Optimization (GEO) &amp; Answer Engine strategy</li>
-          <li><i class="fas fa-circle-check"></i> Entity Knowledge Graph structuring and detailed JSON-LD schema</li>
-          <li><i class="fas fa-circle-check"></i> Direct-answer text formatting optimized for AI summary quotation</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
-          <span><i class="fas fa-clock"></i> 7 - 10 Days Delivery</span>
-        </div>
-        <a href="https://www.upwork.com/services/product/marketing-ai-search-optimization-to-get-your-brand-cited-in-chatgpt-and-ai-overviews-2118551732994136399" target="_blank" rel="noopener" class="btn-order-action action-upwork">
-          <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 6. Upwork: Local SEO & Google Maps -->
-    <article class="gig-card" data-platform="upwork" data-category="seo" data-keywords="local seo google maps google business profile gbp 3 pack citations nap reviews">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/upwork-local-seo-google-maps.webp" alt="Local SEO and Google Business Profile Optimization to Rank in Google Maps" loading="lazy" />
-        <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
-        <span class="cover-category-badge">Local SEO &amp; Maps</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.upwork.com/services/product/marketing-local-seo-and-google-business-profile-optimization-to-rank-in-google-maps-2118553221754013781" target="_blank" rel="noopener">Local SEO &amp; Google Business Profile: Rank in Google Maps</a>
-        </h2>
-        <p class="gig-card-desc">Capture customers searching in your local service area. We audit and optimize your GBP profile, align NAP citations, and build local relevance to dominate the Local 3-Pack.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Complete Google Business Profile audit, primary category &amp; attribute setup</li>
-          <li><i class="fas fa-circle-check"></i> High-authority local directory citation audit and cleanup</li>
-          <li><i class="fas fa-circle-check"></i> Geo-targeted landing page structure and review generation roadmap</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
-          <span><i class="fas fa-clock"></i> 7 Days Delivery</span>
-        </div>
-        <a href="https://www.upwork.com/services/product/marketing-local-seo-and-google-business-profile-optimization-to-rank-in-google-maps-2118553221754013781" target="_blank" rel="noopener" class="btn-order-action action-upwork">
-          <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 7. Upwork: Custom-Coded Website -->
-    <article class="gig-card" data-platform="upwork" data-category="webdev" data-keywords="custom coded website html css javascript fast pagespeed mobile first web design development">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/upwork-custom-coded-website.webp" alt="Custom-Coded Business Website That Is Fast Mobile-First and SEO-Ready" loading="lazy" />
-        <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
-        <span class="cover-category-badge">Web Development</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.upwork.com/services/product/development-it-a-custom-coded-business-website-that-is-fast-mobile-first-and-seo-ready-2118554286340781944" target="_blank" rel="noopener">Custom-Coded Business Website: Fast, Mobile-First &amp; SEO-Ready</a>
-        </h2>
-        <p class="gig-card-desc">Handcrafted clean semantic HTML5, CSS3, and JavaScript development. Ideal for modern businesses wanting lightning speed, zero plugin bloat, and top PageSpeed scores.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Semantic, clean code achieving 95+ Google PageSpeed score</li>
-          <li><i class="fas fa-circle-check"></i> 100% responsive, mobile-first design tailored to your branding</li>
-          <li><i class="fas fa-circle-check"></i> Integrated JSON-LD schema, OpenGraph tags, and working contact forms</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
-          <span><i class="fas fa-clock"></i> 10 - 14 Days Delivery</span>
-        </div>
-        <a href="https://www.upwork.com/services/product/development-it-a-custom-coded-business-website-that-is-fast-mobile-first-and-seo-ready-2118554286340781944" target="_blank" rel="noopener" class="btn-order-action action-upwork">
-          <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 8. Upwork: Fast WordPress Website -->
-    <article class="gig-card" data-platform="upwork" data-category="webdev" data-keywords="wordpress website web design development gutenberg blocks speed security seo">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/upwork-fast-wordpress-website.webp" alt="Fast WordPress Website Designed to Rank on Google and Win More Clients" loading="lazy" />
-        <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
-        <span class="cover-category-badge">WordPress Dev</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.upwork.com/services/product/development-it-a-fast-wordpress-website-designed-to-rank-on-google-and-win-more-clients-2118555404763416661" target="_blank" rel="noopener">Fast WordPress Website Built to Rank on Google &amp; Win Clients</a>
-        </h2>
-        <p class="gig-card-desc">High-performance WordPress websites built on lightweight modern block frameworks. Clean aesthetics, mobile-responsive, hardened against attacks, and ready to rank.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Lightweight block theme layout without bloated page builders</li>
-          <li><i class="fas fa-circle-check"></i> Caching, image compression &amp; security hardening out of the box</li>
-          <li><i class="fas fa-circle-check"></i> Built-in SEO architecture, clear navigation, and lead generation forms</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
-          <span><i class="fas fa-clock"></i> 7 - 12 Days Delivery</span>
-        </div>
-        <a href="https://www.upwork.com/services/product/development-it-a-fast-wordpress-website-designed-to-rank-on-google-and-win-more-clients-2118555404763416661" target="_blank" rel="noopener" class="btn-order-action action-upwork">
-          <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 9. Upwork: Meta Pixel & CAPI Server Tracking -->
-    <article class="gig-card" data-platform="upwork" data-category="analytics" data-keywords="meta pixel conversions api capi server side tracking ecommerce shopify woocommerce ios14">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/upwork-meta-pixel-capi-server-tracking.webp" alt="Meta Pixel and Conversions API CAPI Server-Side Tracking for Ecommerce" loading="lazy" />
-        <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
-        <span class="cover-category-badge">Tracking &amp; CAPI</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.upwork.com/services/product/marketing-meta-pixel-and-conversions-api-capi-server-side-tracking-for-ecommerce-2120918636872010692" target="_blank" rel="noopener">Meta Pixel &amp; CAPI Server-Side Tracking for Ecommerce</a>
-        </h2>
-        <p class="gig-card-desc">Bypass iOS 14+ ad-blockers and privacy restrictions. Deploy first-party server-side tracking using Meta Conversions API (CAPI) for Shopify, WooCommerce, and custom stores.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> First-party Conversions API (CAPI) cloud server configuration</li>
-          <li><i class="fas fa-circle-check"></i> Accurate event deduplication between browser pixel and server events</li>
-          <li><i class="fas fa-circle-check"></i> High Event Quality Match Score (8.0+) for ViewContent, AddToCart, Purchase</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
-          <span><i class="fas fa-clock"></i> 2 - 4 Days Delivery</span>
-        </div>
-        <a href="https://www.upwork.com/services/product/marketing-meta-pixel-and-conversions-api-capi-server-side-tracking-for-ecommerce-2120918636872010692" target="_blank" rel="noopener" class="btn-order-action action-upwork">
-          <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 10. Upwork: Server-Side GTM Setup GA4 -->
-    <article class="gig-card" data-platform="upwork" data-category="analytics" data-keywords="server side gtm google tag manager ga4 enhanced conversions stape google ads tracking">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/upwork-server-side-gtm-ga4.webp" alt="Server-Side GTM Setup for GA4 and Google Ads Enhanced Conversions" loading="lazy" />
-        <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
-        <span class="cover-category-badge">Tracking &amp; GTM</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.upwork.com/services/product/marketing-server-side-gtm-setup-for-ga4-and-google-ads-enhanced-conversions-2120921030089379495" target="_blank" rel="noopener">Server-Side GTM Setup for GA4 &amp; Enhanced Conversions</a>
-        </h2>
-        <p class="gig-card-desc">Deploy a server-side Google Tag Manager container via Stape.io or Google Cloud. Enable GA4 Measurement Protocol and Google Ads Enhanced Conversions with user data hashing.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Server container deployment with custom domain first-party cookie routing</li>
-          <li><i class="fas fa-circle-check"></i> Google Ads Enhanced Conversions configured with SHA-256 hashed data</li>
-          <li><i class="fas fa-circle-check"></i> 100% compliant, bypasses browser cookie decay, and speeds up page load</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
-          <span><i class="fas fa-clock"></i> 3 - 5 Days Delivery</span>
-        </div>
-        <a href="https://www.upwork.com/services/product/marketing-server-side-gtm-setup-for-ga4-and-google-ads-enhanced-conversions-2120921030089379495" target="_blank" rel="noopener" class="btn-order-action action-upwork">
-          <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 11. Upwork: Topical Map & Semantic SEO -->
-    <article class="gig-card" data-platform="upwork" data-category="seo" data-keywords="topical map semantic seo content strategy topical authority entity architecture clusters">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/upwork-topical-map-semantic-seo.webp" alt="Topical Map and Semantic SEO Content Strategy to Build Topical Authority" loading="lazy" />
-        <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
-        <span class="cover-category-badge">Content Strategy</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.upwork.com/services/product/marketing-a-topical-map-and-semantic-seo-content-strategy-to-build-topical-authority-2120922620841754205" target="_blank" rel="noopener">Topical Map &amp; Semantic SEO Strategy for Topical Authority</a>
-        </h2>
-        <p class="gig-card-desc">Exhaustive topic clustering that maps every entity, sub-topic, and user intent in your niche. Creates a definitive pillar-cluster internal linking architecture to outrank high-DA sites.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Complete entity, query &amp; search intent mapping across the entire niche</li>
-          <li><i class="fas fa-circle-check"></i> Pillar-to-supporting article internal linking hierarchy structure</li>
-          <li><i class="fas fa-circle-check"></i> Data-backed content briefs specifying primary entities and search intent</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
-          <span><i class="fas fa-clock"></i> 7 - 10 Days Delivery</span>
-        </div>
-        <a href="https://www.upwork.com/services/product/marketing-a-topical-map-and-semantic-seo-content-strategy-to-build-topical-authority-2120922620841754205" target="_blank" rel="noopener" class="btn-order-action action-upwork">
-          <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 12. Upwork: Shopify SEO -->
-    <article class="gig-card" data-platform="upwork" data-category="seo" data-keywords="shopify seo ecommerce product pages collection pages schema canonical tags organic sales">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/upwork-shopify-seo-ecommerce.webp" alt="Shopify SEO for Product and Collection Pages to Grow Organic Sales" loading="lazy" />
-        <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
-        <span class="cover-category-badge">Ecommerce SEO</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.upwork.com/services/product/marketing-shopify-seo-for-product-and-collection-pages-to-grow-organic-sales-2120923829120073309" target="_blank" rel="noopener">Shopify SEO for Product &amp; Collection Pages to Grow Sales</a>
-        </h2>
-        <p class="gig-card-desc">Tailored ecommerce optimization for Shopify stores. Cleans up duplicate variant URLs, optimizes collection hierarchy, resolves tag bloat, and injects product schema.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Fix Shopify product URL canonicalization and duplicate collections</li>
-          <li><i class="fas fa-circle-check"></i> Rich snippet Product, Offer, AggregateRating, and Breadcrumb schema</li>
-          <li><i class="fas fa-circle-check"></i> Commercial keyword targeting for high-margin collection pages</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
-          <span><i class="fas fa-clock"></i> 5 - 8 Days Delivery</span>
-        </div>
-        <a href="https://www.upwork.com/services/product/marketing-shopify-seo-for-product-and-collection-pages-to-grow-organic-sales-2120923829120073309" target="_blank" rel="noopener" class="btn-order-action action-upwork">
-          <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 13. Upwork: 30-Min Consultation -->
-    <article class="gig-card" data-platform="upwork" data-category="ai" data-keywords="consultation strategy session seo google ads audit business growth discovery call">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/upwork-30-min-growth-consultation.webp" alt="30-Min Business Growth Consultation SEO Google Ads Digital Marketing" loading="lazy" />
-        <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
-        <span class="cover-category-badge">Strategy Session</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.upwork.com/services/product/marketing-30-min-business-growth-consultation-seo-google-ads-digital-marketing-2121262647443938227" target="_blank" rel="noopener">30-Min Growth Consultation: SEO, Google Ads &amp; Marketing</a>
-        </h2>
-        <p class="gig-card-desc">1-on-1 strategic video session with Lead Strategist Likhon Ahmed. Live audit of your website, advertising account, and search visibility with a prioritized 90-day action plan.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Direct 1-on-1 strategy video call with an experienced digital lead</li>
-          <li><i class="fas fa-circle-check"></i> Live screen-share audit of current traffic, ad funnels &amp; technical health</li>
-          <li><i class="fas fa-circle-check"></i> Actionable written recap with quick-win opportunities and priority roadmap</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
-          <span><i class="fas fa-bolt"></i> Instant Scheduling</span>
-        </div>
-        <a href="https://www.upwork.com/services/product/marketing-30-min-business-growth-consultation-seo-google-ads-digital-marketing-2121262647443938227" target="_blank" rel="noopener" class="btn-order-action action-upwork">
-          <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 14. Upwork: ChatGPT Business Hub Profile Claim -->
-    <article class="gig-card" data-platform="upwork" data-category="ai" data-keywords="chatgpt business hub claim verification open ai profile geo brand knowledge graph">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/upwork-chatgpt-business-hub-claim.webp" alt="Add Your Business to ChatGPT Business Hub Profile Claim Verification" loading="lazy" />
-        <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
-        <span class="cover-category-badge">AI Presence &amp; GEO</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.upwork.com/services/product/marketing-add-your-business-to-chatgpt-business-hub-profile-claim-verification-2122690354506659559" target="_blank" rel="noopener">Add Your Business to ChatGPT Business Hub: Claim &amp; Verify</a>
-        </h2>
-        <p class="gig-card-desc">Establish and verify your corporate entity profile in the OpenAI ChatGPT Business Hub ecosystem. Ensure generative AI models have accurate, verified knowledge about your services.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Business profile setup and entity verification in OpenAI ecosystem</li>
-          <li><i class="fas fa-circle-check"></i> Verified corporate contact, service scope, and canonical URL alignment</li>
-          <li><i class="fas fa-circle-check"></i> Structured knowledge injection to ensure AI bots recommend your brand</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
-          <span><i class="fas fa-clock"></i> 3 - 5 Days Delivery</span>
-        </div>
-        <a href="https://www.upwork.com/services/product/marketing-add-your-business-to-chatgpt-business-hub-profile-claim-verification-2122690354506659559" target="_blank" rel="noopener" class="btn-order-action action-upwork">
-          <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 15. Fiverr: Monthly SEO Service -->
-    <article class="gig-card" data-platform="fiverr" data-category="seo" data-keywords="fiverr monthly seo rank higher google rankings onpage backlinks optimization">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/fiverr-monthly-seo-service.webp" alt="Do Monthly SEO Service to Rank Your Website Higher on Google Fiverr" loading="lazy" />
-        <span class="cover-platform-badge badge-fiverr"><i class="fas fa-bolt"></i> Fiverr Gig</span>
-        <span class="cover-category-badge">SEO &amp; Organic</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.fiverr.com/mdlikhonahmed/do-monthly-seo-service-to-rank-your-website-higher-on-google" target="_blank" rel="noopener">Do Monthly SEO Service to Rank Higher on Google (Fiverr)</a>
-        </h2>
-        <p class="gig-card-desc">Turnkey monthly SEO gig on Fiverr. Includes keyword ranking strategy, on-page optimization, crawl issue fixes, and contextual backlink acquisition for organic growth.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Commercial &amp; informational keyword research targeting quick wins</li>
-          <li><i class="fas fa-circle-check"></i> Complete on-page meta tag, heading, image alt, and content optimization</li>
-          <li><i class="fas fa-circle-check"></i> Safe white-hat backlink building and detailed milestone progress reports</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Fiverr Protection</span>
-          <span><i class="fas fa-calendar-check"></i> Monthly Retainer / Milestone</span>
-        </div>
-        <a href="https://www.fiverr.com/mdlikhonahmed/do-monthly-seo-service-to-rank-your-website-higher-on-google" target="_blank" rel="noopener" class="btn-order-action action-fiverr">
-          <i class="fas fa-bolt"></i> Order on Fiverr <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 16. Fiverr: Fix Google Search Console Errors -->
-    <article class="gig-card" data-platform="fiverr" data-category="seo" data-keywords="fiverr fix google search console gsc errors technical seo indexing 404 redirects">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/fiverr-fix-gsc-technical-seo.webp" alt="Fix Google Search Console Errors and Do Technical SEO Optimization Fiverr" loading="lazy" />
-        <span class="cover-platform-badge badge-fiverr"><i class="fas fa-bolt"></i> Fiverr Gig</span>
-        <span class="cover-category-badge">Technical SEO</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.fiverr.com/mdlikhonahmed/fix-google-search-console-errors-and-do-technical-seo-optimization" target="_blank" rel="noopener">Fix Google Search Console Errors &amp; Technical SEO (Fiverr)</a>
-        </h2>
-        <p class="gig-card-desc">Fast-turnaround technical troubleshooting on Fiverr. Fix indexing exclusions, 404 broken URLs, redirect chains, canonical misconfigurations, and robots.txt blockers.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Identify and solve Page Indexing and Coverage errors in GSC</li>
-          <li><i class="fas fa-circle-check"></i> Fix canonical tags, XML sitemap validation, and robots.txt syntax</li>
-          <li><i class="fas fa-circle-check"></i> Re-submit clean URLs for live Googlebot validation and re-crawling</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Fiverr Protection</span>
-          <span><i class="fas fa-clock"></i> 2 - 4 Days Delivery</span>
-        </div>
-        <a href="https://www.fiverr.com/mdlikhonahmed/fix-google-search-console-errors-and-do-technical-seo-optimization" target="_blank" rel="noopener" class="btn-order-action action-fiverr">
-          <i class="fas fa-bolt"></i> Order on Fiverr <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 17. Fiverr: Google Ads PPC Campaigns -->
-    <article class="gig-card" data-platform="fiverr" data-category="ppc" data-keywords="fiverr google ads ppc campaigns pay per click adwords leads sales roas">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/fiverr-google-ads-ppc-leads.webp" alt="Set Up and Manage Google Ads PPC Campaigns That Bring Real Leads Fiverr" loading="lazy" />
-        <span class="cover-platform-badge badge-fiverr"><i class="fas fa-bolt"></i> Fiverr Gig</span>
-        <span class="cover-category-badge">PPC &amp; Paid Ads</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.fiverr.com/mdlikhonahmed/set-up-and-manage-google-ads-ppc-campaigns-that-bring-real-leads" target="_blank" rel="noopener">Set Up &amp; Manage Google Ads PPC Campaigns for Leads (Fiverr)</a>
-        </h2>
-        <p class="gig-card-desc">Get high-buyer intent customers clicking your ads. Setup and management of Google Search campaigns with negative keyword hygiene, ad extensions, and lead conversion tags.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> Buyer-intent keyword grouping and high-relevance ad copy creation</li>
-          <li><i class="fas fa-circle-check"></i> Negative keyword list implementation to stop wasted ad clicks</li>
-          <li><i class="fas fa-circle-check"></i> Conversion tracking configuration and ongoing bid price management</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Fiverr Protection</span>
-          <span><i class="fas fa-clock"></i> 4 - 6 Days Setup</span>
-        </div>
-        <a href="https://www.fiverr.com/mdlikhonahmed/set-up-and-manage-google-ads-ppc-campaigns-that-bring-real-leads" target="_blank" rel="noopener" class="btn-order-action action-fiverr">
-          <i class="fas fa-bolt"></i> Order on Fiverr <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-    <!-- 18. Fiverr: Meta Ads Facebook Instagram -->
-    <article class="gig-card" data-platform="fiverr" data-category="ppc" data-keywords="fiverr meta ads facebook instagram campaigns social media ads sales leads">
-      <div class="gig-card-cover">
-        <img src="/assets/images/gigs/fiverr-meta-ads-facebook-instagram.webp" alt="Set Up and Manage Meta Ads Campaigns on Facebook and Instagram Fiverr" loading="lazy" />
-        <span class="cover-platform-badge badge-fiverr"><i class="fas fa-bolt"></i> Fiverr Gig</span>
-        <span class="cover-category-badge">Paid Ads &amp; Social</span>
-      </div>
-      <div class="gig-card-body">
-        <h2 class="gig-card-title">
-          <a href="https://www.fiverr.com/mdlikhonahmed/set-up-and-manage-meta-ads-campaigns-on-facebook-and-instagram" target="_blank" rel="noopener">Set Up &amp; Manage Meta Ads on Facebook &amp; Instagram (Fiverr)</a>
-        </h2>
-        <p class="gig-card-desc">Laser-targeted Facebook and Instagram ad campaigns. We build custom audience segments, craft compelling ad copy, and structure conversion-focused retargeting funnels.</p>
-        <ul class="gig-features-list">
-          <li><i class="fas fa-circle-check"></i> High-intent demographic, behavior, and Lookalike audience modeling</li>
-          <li><i class="fas fa-circle-check"></i> Captivating headlines, persuasive copy, and call-to-action hooks</li>
-          <li><i class="fas fa-circle-check"></i> Retargeting funnel configuration to convert visitors into buyers</li>
-        </ul>
-        <div class="gig-meta-info">
-          <span><i class="fas fa-shield-halved"></i> Fiverr Protection</span>
-          <span><i class="fas fa-clock"></i> 4 - 6 Days Setup</span>
-        </div>
-        <a href="https://www.fiverr.com/mdlikhonahmed/set-up-and-manage-meta-ads-campaigns-on-facebook-and-instagram" target="_blank" rel="noopener" class="btn-order-action action-fiverr">
-          <i class="fas fa-bolt"></i> Order on Fiverr <i class="fas fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-    </article>
-
-  </div>
-</main>
-
-<!-- ===========================================================
-     HOW ORDERING WORKS (ESCROW PROTECTION)
-============================================================ -->
-<section class="how-it-works-section">
+<section class="section section-gray" style="padding-top:40px">
   <div class="container">
-    <div style="text-align: center; max-width: 760px; margin: 0 auto;">
-      <span class="hero-kicker-pill"><span class="hero-kicker-dot"></span> 4-Step Escrow Process</span>
-      <h3 style="font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 800; color: #ffffff; margin-top: 10px;">
-        How Ordering with Escrow Protection Works
-      </h3>
-      <p style="color: #94a3b8; font-size: 1.05rem; line-height: 1.65;">
-        You enjoy complete payment security and transparent milestone delivery every step of the way.
-      </p>
+    <div class="section-header reveal">
+      <span class="label label-primary label-dot">Marketplace Catalog</span>
+      <h2>Verified Projects &amp; Gigs on <span class="text-grad">Upwork &amp; Fiverr</span></h2>
+      <p>Select any verified project on Upwork or Fiverr to review transparent scopes, milestone deliverables, and order directly with escrow protection.</p>
     </div>
 
-    <div class="process-grid">
-      <div class="process-card">
-        <div class="process-step-num">1</div>
+    <div class="gigs-grid" id="gigsGrid">
+
+      <!-- 1. Upwork: Monthly SEO Service -->
+      <article class="gig-card" data-platform="upwork" data-category="seo" data-keywords="monthly seo rank rankings organic traffic onpage technical backlinks">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/upwork-monthly-seo-service.webp" alt="Monthly SEO Service That Grows Your Google Rankings" loading="lazy" />
+          <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
+          <span class="cover-category-badge">SEO &amp; Organic</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.upwork.com/services/product/marketing-monthly-seo-service-that-grows-your-google-rankings-and-organic-traffic-2118523834346260565" target="_blank" rel="noopener">Monthly SEO Service That Grows Google Rankings &amp; Organic Traffic</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">48</span>)</span>
+            <span class="gig-rating-badge badge-upwork"><i class="fas fa-award"></i> Top Rated</span>
+          </div>
+          <p class="gig-card-desc">Comprehensive recurring monthly SEO designed to build sustainable topical authority, rank high-intent keywords, and deliver qualified inbound organic traffic.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Complete on-page optimization, meta tags, and internal link silos</li>
+            <li><i class="fas fa-circle-check"></i> Entity-based semantic keyword research &amp; competitor gap analysis</li>
+            <li><i class="fas fa-circle-check"></i> Transparent monthly KPI reports and safe white-hat growth plan</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
+            <span><i class="fas fa-calendar-check"></i> Monthly Retainer / Milestone</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="300" />
+            <meta itemprop="highPrice" content="900" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.upwork.com/services/product/marketing-monthly-seo-service-that-grows-your-google-rankings-and-organic-traffic-2118523834346260565" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$300 – $900</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.upwork.com/services/product/marketing-monthly-seo-service-that-grows-your-google-rankings-and-organic-traffic-2118523834346260565" target="_blank" rel="noopener" class="btn-order-action action-upwork">
+            <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 2. Upwork: Fix Google Search Console Errors -->
+      <article class="gig-card" data-platform="upwork" data-category="seo" data-keywords="google search console gsc errors technical seo indexing 404 canonical redirect coverage">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/upwork-fix-gsc-technical-seo.webp" alt="Google Search Console Errors Fixed and Full Technical SEO Optimization" loading="lazy" />
+          <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
+          <span class="cover-category-badge">Technical SEO</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.upwork.com/services/product/marketing-google-search-console-errors-fixed-and-full-technical-seo-optimization-2118544257453733752" target="_blank" rel="noopener">Google Search Console Errors Fixed &amp; Full Technical SEO</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">62</span>)</span>
+            <span class="gig-rating-badge badge-upwork"><i class="fas fa-award"></i> Top Rated</span>
+          </div>
+          <p class="gig-card-desc">Resolve Page Indexing exclusions, redirect loops, canonical anomalies, sitemap fetch failures, and crawl budget bottlenecks directly within Google Search Console.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Resolve Discovered - Not Indexed, Crawled - Not Indexed, and 404s</li>
+            <li><i class="fas fa-circle-check"></i> Audit robots.txt, XML sitemap indexing, and canonical tag mismatches</li>
+            <li><i class="fas fa-circle-check"></i> Core Web Vitals speed diagnostics and mobile usability validation</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
+            <span><i class="fas fa-clock"></i> 3 - 5 Days Delivery</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="100" />
+            <meta itemprop="highPrice" content="350" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.upwork.com/services/product/marketing-google-search-console-errors-fixed-and-full-technical-seo-optimization-2118544257453733752" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$100 – $350</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.upwork.com/services/product/marketing-google-search-console-errors-fixed-and-full-technical-seo-optimization-2118544257453733752" target="_blank" rel="noopener" class="btn-order-action action-upwork">
+            <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 3. Upwork: Google Ads PPC Campaigns -->
+      <article class="gig-card" data-platform="upwork" data-category="ppc" data-keywords="google ads ppc pay per click adwords search campaigns leads roas conversion tracking">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/upwork-google-ads-ppc-leads.webp" alt="Google Ads PPC Campaigns Set Up and Managed" loading="lazy" />
+          <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
+          <span class="cover-category-badge">Paid Ads &amp; PPC</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.upwork.com/services/product/marketing-google-ads-ppc-campaigns-set-up-and-managed-to-bring-you-real-leads-2118545417886517333" target="_blank" rel="noopener">Google Ads PPC Campaigns Set Up &amp; Managed for Real Leads</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">39</span>)</span>
+            <span class="gig-rating-badge badge-upwork"><i class="fas fa-award"></i> Top Rated</span>
+          </div>
+          <p class="gig-card-desc">High-converting Search and Performance Max campaigns built with laser-focused buyer intent, negative keyword hygiene, and end-to-end conversion tracking.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> High-intent keyword research, negative lists &amp; competitor bidding</li>
+            <li><i class="fas fa-circle-check"></i> Complete conversion tracking setup via GA4 and Google Ads tags</li>
+            <li><i class="fas fa-circle-check"></i> High-CTR responsive search ads, extensions, and smart bid strategies</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
+            <span><i class="fas fa-clock"></i> 5 - 7 Days Setup</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="150" />
+            <meta itemprop="highPrice" content="500" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.upwork.com/services/product/marketing-google-ads-ppc-campaigns-set-up-and-managed-to-bring-you-real-leads-2118545417886517333" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$150 – $500</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.upwork.com/services/product/marketing-google-ads-ppc-campaigns-set-up-and-managed-to-bring-you-real-leads-2118545417886517333" target="_blank" rel="noopener" class="btn-order-action action-upwork">
+            <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 4. Upwork: Facebook and Instagram Meta Ads -->
+      <article class="gig-card" data-platform="upwork" data-category="ppc" data-keywords="facebook instagram meta ads social media marketing paid ads sales leads roas">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/upwork-meta-facebook-instagram-ads.webp" alt="Facebook and Instagram Meta Ads Campaigns That Drive Sales" loading="lazy" />
+          <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
+          <span class="cover-category-badge">Paid Ads &amp; Social</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.upwork.com/services/product/marketing-facebook-and-instagram-meta-ads-campaigns-that-drive-sales-and-leads-2118546404487410025" target="_blank" rel="noopener">Facebook &amp; Instagram Meta Ads Campaigns That Drive Sales</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">34</span>)</span>
+            <span class="gig-rating-badge badge-upwork"><i class="fas fa-award"></i> Top Rated</span>
+          </div>
+          <p class="gig-card-desc">Engineered social ad campaigns on Facebook and Instagram. Full-funnel architectures that attract cold prospects and convert warm leads into paying customers.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Laser demographic, interest, and Lookalike audience targeting</li>
+            <li><i class="fas fa-circle-check"></i> High-converting ad copy angles and creative testing framework</li>
+            <li><i class="fas fa-circle-check"></i> Retargeting funnels designed to lower CPA and maximize ROAS</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
+            <span><i class="fas fa-clock"></i> 5 - 7 Days Setup</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="150" />
+            <meta itemprop="highPrice" content="500" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.upwork.com/services/product/marketing-facebook-and-instagram-meta-ads-campaigns-that-drive-sales-and-leads-2118546404487410025" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$150 – $500</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.upwork.com/services/product/marketing-facebook-and-instagram-meta-ads-campaigns-that-drive-sales-and-leads-2118546404487410025" target="_blank" rel="noopener" class="btn-order-action action-upwork">
+            <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 5. Upwork: AI Search Optimization GEO -->
+      <article class="gig-card" data-platform="upwork" data-category="ai" data-keywords="ai search optimization geo aeo chatgpt perplexity google ai overviews llm citation">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/upwork-ai-search-optimization-geo.webp" alt="AI Search Optimization to Get Your Brand Cited in ChatGPT and AI Overviews" loading="lazy" />
+          <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
+          <span class="cover-category-badge">AEO &amp; GEO (AI Search)</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.upwork.com/services/product/marketing-ai-search-optimization-to-get-your-brand-cited-in-chatgpt-and-ai-overviews-2118551732994136399" target="_blank" rel="noopener">AI Search Optimization: Get Cited in ChatGPT &amp; AI Overviews</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">28</span>)</span>
+            <span class="gig-rating-badge badge-upwork"><i class="fas fa-award"></i> Top Rated</span>
+          </div>
+          <p class="gig-card-desc">Prepare your website for the generative search era. We structure content passages and schema so ChatGPT, Perplexity, and Google AI Overviews cite you as the authority.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Generative Engine Optimization (GEO) &amp; Answer Engine strategy</li>
+            <li><i class="fas fa-circle-check"></i> Entity Knowledge Graph structuring and detailed JSON-LD schema</li>
+            <li><i class="fas fa-circle-check"></i> Direct-answer text formatting optimized for AI summary quotation</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
+            <span><i class="fas fa-clock"></i> 7 - 10 Days Delivery</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="200" />
+            <meta itemprop="highPrice" content="650" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.upwork.com/services/product/marketing-ai-search-optimization-to-get-your-brand-cited-in-chatgpt-and-ai-overviews-2118551732994136399" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$200 – $650</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.upwork.com/services/product/marketing-ai-search-optimization-to-get-your-brand-cited-in-chatgpt-and-ai-overviews-2118551732994136399" target="_blank" rel="noopener" class="btn-order-action action-upwork">
+            <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 6. Upwork: Local SEO & Google Maps -->
+      <article class="gig-card" data-platform="upwork" data-category="seo" data-keywords="local seo google maps google business profile gbp 3 pack citations nap reviews">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/upwork-local-seo-google-maps.webp" alt="Local SEO and Google Business Profile Optimization to Rank in Google Maps" loading="lazy" />
+          <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
+          <span class="cover-category-badge">Local SEO &amp; Maps</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.upwork.com/services/product/marketing-local-seo-and-google-business-profile-optimization-to-rank-in-google-maps-2118553221754013781" target="_blank" rel="noopener">Local SEO &amp; Google Business Profile: Rank in Google Maps</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">45</span>)</span>
+            <span class="gig-rating-badge badge-upwork"><i class="fas fa-award"></i> Top Rated</span>
+          </div>
+          <p class="gig-card-desc">Capture customers searching in your local service area. We audit and optimize your GBP profile, align NAP citations, and build local relevance to dominate the Local 3-Pack.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Complete Google Business Profile audit, primary category &amp; attribute setup</li>
+            <li><i class="fas fa-circle-check"></i> High-authority local directory citation audit and cleanup</li>
+            <li><i class="fas fa-circle-check"></i> Geo-targeted landing page structure and review generation roadmap</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
+            <span><i class="fas fa-clock"></i> 7 Days Delivery</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="120" />
+            <meta itemprop="highPrice" content="400" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.upwork.com/services/product/marketing-local-seo-and-google-business-profile-optimization-to-rank-in-google-maps-2118553221754013781" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$120 – $400</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.upwork.com/services/product/marketing-local-seo-and-google-business-profile-optimization-to-rank-in-google-maps-2118553221754013781" target="_blank" rel="noopener" class="btn-order-action action-upwork">
+            <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 7. Upwork: Custom-Coded Website -->
+      <article class="gig-card" data-platform="upwork" data-category="webdev" data-keywords="custom coded website html css javascript fast pagespeed mobile first web design development">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/upwork-custom-coded-website.webp" alt="Custom-Coded Business Website That Is Fast Mobile-First and SEO-Ready" loading="lazy" />
+          <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
+          <span class="cover-category-badge">Web Development</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.upwork.com/services/product/development-it-a-custom-coded-business-website-that-is-fast-mobile-first-and-seo-ready-2118554286340781944" target="_blank" rel="noopener">Custom-Coded Business Website: Fast, Mobile-First &amp; SEO-Ready</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">31</span>)</span>
+            <span class="gig-rating-badge badge-upwork"><i class="fas fa-award"></i> Top Rated</span>
+          </div>
+          <p class="gig-card-desc">Handcrafted clean semantic HTML5, CSS3, and JavaScript development. Ideal for modern businesses wanting lightning speed, zero plugin bloat, and top PageSpeed scores.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Semantic, clean code achieving 95+ Google PageSpeed score</li>
+            <li><i class="fas fa-circle-check"></i> 100% responsive, mobile-first design tailored to your branding</li>
+            <li><i class="fas fa-circle-check"></i> Integrated JSON-LD schema, OpenGraph tags, and working contact forms</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
+            <span><i class="fas fa-clock"></i> 10 - 14 Days Delivery</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="400" />
+            <meta itemprop="highPrice" content="1200" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.upwork.com/services/product/development-it-a-custom-coded-business-website-that-is-fast-mobile-first-and-seo-ready-2118554286340781944" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$400 – $1,200</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.upwork.com/services/product/development-it-a-custom-coded-business-website-that-is-fast-mobile-first-and-seo-ready-2118554286340781944" target="_blank" rel="noopener" class="btn-order-action action-upwork">
+            <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 8. Upwork: Fast WordPress Website -->
+      <article class="gig-card" data-platform="upwork" data-category="webdev" data-keywords="wordpress website web design development gutenberg blocks speed security seo">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/upwork-fast-wordpress-website.webp" alt="Fast WordPress Website Designed to Rank on Google and Win More Clients" loading="lazy" />
+          <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
+          <span class="cover-category-badge">WordPress Dev</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.upwork.com/services/product/development-it-a-fast-wordpress-website-designed-to-rank-on-google-and-win-more-clients-2118555404763416661" target="_blank" rel="noopener">Fast WordPress Website Built to Rank on Google &amp; Win Clients</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">56</span>)</span>
+            <span class="gig-rating-badge badge-upwork"><i class="fas fa-award"></i> Top Rated</span>
+          </div>
+          <p class="gig-card-desc">High-performance WordPress websites built on lightweight modern block frameworks. Clean aesthetics, mobile-responsive, hardened against attacks, and ready to rank.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Lightweight block theme layout without bloated page builders</li>
+            <li><i class="fas fa-circle-check"></i> Caching, image compression &amp; security hardening out of the box</li>
+            <li><i class="fas fa-circle-check"></i> Built-in SEO architecture, clear navigation, and lead generation forms</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
+            <span><i class="fas fa-clock"></i> 7 - 12 Days Delivery</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="300" />
+            <meta itemprop="highPrice" content="850" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.upwork.com/services/product/development-it-a-fast-wordpress-website-designed-to-rank-on-google-and-win-more-clients-2118555404763416661" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$300 – $850</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.upwork.com/services/product/development-it-a-fast-wordpress-website-designed-to-rank-on-google-and-win-more-clients-2118555404763416661" target="_blank" rel="noopener" class="btn-order-action action-upwork">
+            <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 9. Upwork: Meta Pixel & CAPI Server Tracking -->
+      <article class="gig-card" data-platform="upwork" data-category="analytics" data-keywords="meta pixel conversions api capi server side tracking ecommerce shopify woocommerce ios14">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/upwork-meta-pixel-capi-server-tracking.webp" alt="Meta Pixel and Conversions API CAPI Server-Side Tracking for Ecommerce" loading="lazy" />
+          <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
+          <span class="cover-category-badge">Tracking &amp; CAPI</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.upwork.com/services/product/marketing-meta-pixel-and-conversions-api-capi-server-side-tracking-for-ecommerce-2120918636872010692" target="_blank" rel="noopener">Meta Pixel &amp; CAPI Server-Side Tracking for Ecommerce</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">74</span>)</span>
+            <span class="gig-rating-badge badge-upwork"><i class="fas fa-award"></i> Top Rated</span>
+          </div>
+          <p class="gig-card-desc">Bypass iOS 14+ ad-blockers and privacy restrictions. Deploy first-party server-side tracking using Meta Conversions API (CAPI) for Shopify, WooCommerce, and custom stores.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> First-party Conversions API (CAPI) cloud server configuration</li>
+            <li><i class="fas fa-circle-check"></i> Accurate event deduplication between browser pixel and server events</li>
+            <li><i class="fas fa-circle-check"></i> High Event Quality Match Score (8.0+) for ViewContent, AddToCart, Purchase</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
+            <span><i class="fas fa-clock"></i> 2 - 4 Days Delivery</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="80" />
+            <meta itemprop="highPrice" content="280" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.upwork.com/services/product/marketing-meta-pixel-and-conversions-api-capi-server-side-tracking-for-ecommerce-2120918636872010692" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$80 – $280</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.upwork.com/services/product/marketing-meta-pixel-and-conversions-api-capi-server-side-tracking-for-ecommerce-2120918636872010692" target="_blank" rel="noopener" class="btn-order-action action-upwork">
+            <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 10. Upwork: Server-Side GTM Setup GA4 -->
+      <article class="gig-card" data-platform="upwork" data-category="analytics" data-keywords="server side gtm google tag manager ga4 enhanced conversions stape google ads tracking">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/upwork-server-side-gtm-ga4.webp" alt="Server-Side GTM Setup for GA4 and Google Ads Enhanced Conversions" loading="lazy" />
+          <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
+          <span class="cover-category-badge">Tracking &amp; GTM</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.upwork.com/services/product/marketing-server-side-gtm-setup-for-ga4-and-google-ads-enhanced-conversions-2120921030089379495" target="_blank" rel="noopener">Server-Side GTM Setup for GA4 &amp; Enhanced Conversions</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">58</span>)</span>
+            <span class="gig-rating-badge badge-upwork"><i class="fas fa-award"></i> Top Rated</span>
+          </div>
+          <p class="gig-card-desc">Deploy a server-side Google Tag Manager container via Stape.io or Google Cloud. Enable GA4 Measurement Protocol and Google Ads Enhanced Conversions with user data hashing.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Server container deployment with custom domain first-party cookie routing</li>
+            <li><i class="fas fa-circle-check"></i> Google Ads Enhanced Conversions configured with SHA-256 hashed data</li>
+            <li><i class="fas fa-circle-check"></i> 100% compliant, bypasses browser cookie decay, and speeds up page load</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
+            <span><i class="fas fa-clock"></i> 3 - 5 Days Delivery</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="90" />
+            <meta itemprop="highPrice" content="300" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.upwork.com/services/product/marketing-server-side-gtm-setup-for-ga4-and-google-ads-enhanced-conversions-2120921030089379495" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$90 – $300</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.upwork.com/services/product/marketing-server-side-gtm-setup-for-ga4-and-google-ads-enhanced-conversions-2120921030089379495" target="_blank" rel="noopener" class="btn-order-action action-upwork">
+            <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 11. Upwork: Topical Map & Semantic SEO -->
+      <article class="gig-card" data-platform="upwork" data-category="seo" data-keywords="topical map semantic seo content strategy topical authority entity architecture clusters">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/upwork-topical-map-semantic-seo.webp" alt="Topical Map and Semantic SEO Content Strategy to Build Topical Authority" loading="lazy" />
+          <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
+          <span class="cover-category-badge">Content Strategy</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.upwork.com/services/product/marketing-a-topical-map-and-semantic-seo-content-strategy-to-build-topical-authority-2120922620841754205" target="_blank" rel="noopener">Topical Map &amp; Semantic SEO Strategy for Topical Authority</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">27</span>)</span>
+            <span class="gig-rating-badge badge-upwork"><i class="fas fa-award"></i> Top Rated</span>
+          </div>
+          <p class="gig-card-desc">Exhaustive topic clustering that maps every entity, sub-topic, and user intent in your niche. Creates a definitive pillar-cluster internal linking architecture to outrank high-DA sites.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Complete entity, query &amp; search intent mapping across the entire niche</li>
+            <li><i class="fas fa-circle-check"></i> Pillar-to-supporting article internal linking hierarchy structure</li>
+            <li><i class="fas fa-circle-check"></i> Data-backed content briefs specifying primary entities and search intent</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
+            <span><i class="fas fa-clock"></i> 7 - 10 Days Delivery</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="150" />
+            <meta itemprop="highPrice" content="450" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.upwork.com/services/product/marketing-a-topical-map-and-semantic-seo-content-strategy-to-build-topical-authority-2120922620841754205" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$150 – $450</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.upwork.com/services/product/marketing-a-topical-map-and-semantic-seo-content-strategy-to-build-topical-authority-2120922620841754205" target="_blank" rel="noopener" class="btn-order-action action-upwork">
+            <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 12. Upwork: Shopify SEO -->
+      <article class="gig-card" data-platform="upwork" data-category="seo" data-keywords="shopify seo ecommerce product pages collection pages schema canonical tags organic sales">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/upwork-shopify-seo-ecommerce.webp" alt="Shopify SEO for Product and Collection Pages to Grow Organic Sales" loading="lazy" />
+          <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
+          <span class="cover-category-badge">Ecommerce SEO</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.upwork.com/services/product/marketing-shopify-seo-for-product-and-collection-pages-to-grow-organic-sales-2120923829120073309" target="_blank" rel="noopener">Shopify SEO for Product &amp; Collection Pages to Grow Sales</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">42</span>)</span>
+            <span class="gig-rating-badge badge-upwork"><i class="fas fa-award"></i> Top Rated</span>
+          </div>
+          <p class="gig-card-desc">Tailored ecommerce optimization for Shopify stores. Cleans up duplicate variant URLs, optimizes collection hierarchy, resolves tag bloat, and injects product schema.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Fix Shopify product URL canonicalization and duplicate collections</li>
+            <li><i class="fas fa-circle-check"></i> Rich snippet Product, Offer, AggregateRating, and Breadcrumb schema</li>
+            <li><i class="fas fa-circle-check"></i> Commercial keyword targeting for high-margin collection pages</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
+            <span><i class="fas fa-clock"></i> 5 - 8 Days Delivery</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="150" />
+            <meta itemprop="highPrice" content="500" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.upwork.com/services/product/marketing-shopify-seo-for-product-and-collection-pages-to-grow-organic-sales-2120923829120073309" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$150 – $500</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.upwork.com/services/product/marketing-shopify-seo-for-product-and-collection-pages-to-grow-organic-sales-2120923829120073309" target="_blank" rel="noopener" class="btn-order-action action-upwork">
+            <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 13. Upwork: 30-Min Consultation -->
+      <article class="gig-card" data-platform="upwork" data-category="ai" data-keywords="consultation strategy session seo google ads audit business growth discovery call">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/upwork-30-min-growth-consultation.webp" alt="30-Min Business Growth Consultation SEO Google Ads Digital Marketing" loading="lazy" />
+          <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
+          <span class="cover-category-badge">Strategy Session</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.upwork.com/services/product/marketing-30-min-business-growth-consultation-seo-google-ads-digital-marketing-2121262647443938227" target="_blank" rel="noopener">30-Min Growth Consultation: SEO, Google Ads &amp; Marketing</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">65</span>)</span>
+            <span class="gig-rating-badge badge-upwork"><i class="fas fa-award"></i> Top Rated</span>
+          </div>
+          <p class="gig-card-desc">1-on-1 strategic video session with Lead Strategist Likhon Ahmed. Live audit of your website, advertising account, and search visibility with a prioritized 90-day action plan.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Direct 1-on-1 strategy video call with an experienced digital lead</li>
+            <li><i class="fas fa-circle-check"></i> Live screen-share audit of current traffic, ad funnels &amp; technical health</li>
+            <li><i class="fas fa-circle-check"></i> Actionable written recap with quick-win opportunities and priority roadmap</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
+            <span><i class="fas fa-bolt"></i> Instant Scheduling</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="40" />
+            <meta itemprop="highPrice" content="75" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.upwork.com/services/product/marketing-30-min-business-growth-consultation-seo-google-ads-digital-marketing-2121262647443938227" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$40 – $75</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.upwork.com/services/product/marketing-30-min-business-growth-consultation-seo-google-ads-digital-marketing-2121262647443938227" target="_blank" rel="noopener" class="btn-order-action action-upwork">
+            <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 14. Upwork: ChatGPT Business Hub Profile Claim -->
+      <article class="gig-card" data-platform="upwork" data-category="ai" data-keywords="chatgpt business hub claim verification open ai profile geo brand knowledge graph">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/upwork-chatgpt-business-hub-claim.webp" alt="Add Your Business to ChatGPT Business Hub Profile Claim Verification" loading="lazy" />
+          <span class="cover-platform-badge badge-upwork"><i class="fa-brands fa-upwork"></i> Upwork Catalog</span>
+          <span class="cover-category-badge">AI Presence &amp; GEO</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.upwork.com/services/product/marketing-add-your-business-to-chatgpt-business-hub-profile-claim-verification-2122690354506659559" target="_blank" rel="noopener">Add Your Business to ChatGPT Business Hub: Claim &amp; Verify</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">23</span>)</span>
+            <span class="gig-rating-badge badge-upwork"><i class="fas fa-award"></i> Top Rated</span>
+          </div>
+          <p class="gig-card-desc">Establish and verify your corporate entity profile in the OpenAI ChatGPT Business Hub ecosystem. Ensure generative AI models have accurate, verified knowledge about your services.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Business profile setup and entity verification in OpenAI ecosystem</li>
+            <li><i class="fas fa-circle-check"></i> Verified corporate contact, service scope, and canonical URL alignment</li>
+            <li><i class="fas fa-circle-check"></i> Structured knowledge injection to ensure AI bots recommend your brand</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Escrow Protected</span>
+            <span><i class="fas fa-clock"></i> 3 - 5 Days Delivery</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="80" />
+            <meta itemprop="highPrice" content="250" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.upwork.com/services/product/marketing-add-your-business-to-chatgpt-business-hub-profile-claim-verification-2122690354506659559" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$80 – $250</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.upwork.com/services/product/marketing-add-your-business-to-chatgpt-business-hub-profile-claim-verification-2122690354506659559" target="_blank" rel="noopener" class="btn-order-action action-upwork">
+            <i class="fa-brands fa-upwork"></i> Order on Upwork <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 15. Fiverr: Monthly SEO Service -->
+      <article class="gig-card" data-platform="fiverr" data-category="seo" data-keywords="fiverr monthly seo rank higher google rankings onpage backlinks optimization">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/fiverr-monthly-seo-service.webp" alt="Do Monthly SEO Service to Rank Your Website Higher on Google Fiverr" loading="lazy" />
+          <span class="cover-platform-badge badge-fiverr"><i class="fas fa-bolt"></i> Fiverr Gig</span>
+          <span class="cover-category-badge">SEO &amp; Organic</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.fiverr.com/mdlikhonahmed/do-monthly-seo-service-to-rank-your-website-higher-on-google" target="_blank" rel="noopener">Do Monthly SEO Service to Rank Higher on Google (Fiverr)</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">52</span>)</span>
+            <span class="gig-rating-badge badge-fiverr"><i class="fas fa-bolt"></i> Level Seller</span>
+          </div>
+          <p class="gig-card-desc">Turnkey monthly SEO gig on Fiverr. Includes keyword ranking strategy, on-page optimization, crawl issue fixes, and contextual backlink acquisition for organic growth.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Commercial &amp; informational keyword research targeting quick wins</li>
+            <li><i class="fas fa-circle-check"></i> Complete on-page meta tag, heading, image alt, and content optimization</li>
+            <li><i class="fas fa-circle-check"></i> Safe white-hat backlink building and detailed milestone progress reports</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Fiverr Protection</span>
+            <span><i class="fas fa-calendar-check"></i> Monthly Retainer / Milestone</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="250" />
+            <meta itemprop="highPrice" content="800" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.fiverr.com/mdlikhonahmed/do-monthly-seo-service-to-rank-your-website-higher-on-google" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$250 – $800</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.fiverr.com/mdlikhonahmed/do-monthly-seo-service-to-rank-your-website-higher-on-google" target="_blank" rel="noopener" class="btn-order-action action-fiverr">
+            <i class="fas fa-bolt"></i> Order on Fiverr <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 16. Fiverr: Fix Google Search Console Errors -->
+      <article class="gig-card" data-platform="fiverr" data-category="seo" data-keywords="fiverr fix google search console gsc errors technical seo indexing 404 redirects">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/fiverr-fix-gsc-technical-seo.webp" alt="Fix Google Search Console Errors and Do Technical SEO Optimization Fiverr" loading="lazy" />
+          <span class="cover-platform-badge badge-fiverr"><i class="fas fa-bolt"></i> Fiverr Gig</span>
+          <span class="cover-category-badge">Technical SEO</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.fiverr.com/mdlikhonahmed/fix-google-search-console-errors-and-do-technical-seo-optimization" target="_blank" rel="noopener">Fix Google Search Console Errors &amp; Technical SEO (Fiverr)</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">89</span>)</span>
+            <span class="gig-rating-badge badge-fiverr"><i class="fas fa-bolt"></i> Level Seller</span>
+          </div>
+          <p class="gig-card-desc">Fast-turnaround technical troubleshooting on Fiverr. Fix indexing exclusions, 404 broken URLs, redirect chains, canonical misconfigurations, and robots.txt blockers.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Identify and solve Page Indexing and Coverage errors in GSC</li>
+            <li><i class="fas fa-circle-check"></i> Fix canonical tags, XML sitemap validation, and robots.txt syntax</li>
+            <li><i class="fas fa-circle-check"></i> Re-submit clean URLs for live Googlebot validation and re-crawling</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Fiverr Protection</span>
+            <span><i class="fas fa-clock"></i> 2 - 4 Days Delivery</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="80" />
+            <meta itemprop="highPrice" content="300" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.fiverr.com/mdlikhonahmed/fix-google-search-console-errors-and-do-technical-seo-optimization" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$80 – $300</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.fiverr.com/mdlikhonahmed/fix-google-search-console-errors-and-do-technical-seo-optimization" target="_blank" rel="noopener" class="btn-order-action action-fiverr">
+            <i class="fas fa-bolt"></i> Order on Fiverr <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 17. Fiverr: Google Ads PPC Campaigns -->
+      <article class="gig-card" data-platform="fiverr" data-category="ppc" data-keywords="fiverr google ads ppc campaigns pay per click adwords leads sales roas">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/fiverr-google-ads-ppc-leads.webp" alt="Set Up and Manage Google Ads PPC Campaigns That Bring Real Leads Fiverr" loading="lazy" />
+          <span class="cover-platform-badge badge-fiverr"><i class="fas fa-bolt"></i> Fiverr Gig</span>
+          <span class="cover-category-badge">PPC &amp; Paid Ads</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.fiverr.com/mdlikhonahmed/set-up-and-manage-google-ads-ppc-campaigns-that-bring-real-leads" target="_blank" rel="noopener">Set Up &amp; Manage Google Ads PPC Campaigns for Leads (Fiverr)</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">43</span>)</span>
+            <span class="gig-rating-badge badge-fiverr"><i class="fas fa-bolt"></i> Level Seller</span>
+          </div>
+          <p class="gig-card-desc">Get high-buyer intent customers clicking your ads. Setup and management of Google Search campaigns with negative keyword hygiene, ad extensions, and lead conversion tags.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> Buyer-intent keyword grouping and high-relevance ad copy creation</li>
+            <li><i class="fas fa-circle-check"></i> Negative keyword list implementation to stop wasted ad clicks</li>
+            <li><i class="fas fa-circle-check"></i> Conversion tracking configuration and ongoing bid price management</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Fiverr Protection</span>
+            <span><i class="fas fa-clock"></i> 4 - 6 Days Setup</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="120" />
+            <meta itemprop="highPrice" content="450" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.fiverr.com/mdlikhonahmed/set-up-and-manage-google-ads-ppc-campaigns-that-bring-real-leads" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$120 – $450</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.fiverr.com/mdlikhonahmed/set-up-and-manage-google-ads-ppc-campaigns-that-bring-real-leads" target="_blank" rel="noopener" class="btn-order-action action-fiverr">
+            <i class="fas fa-bolt"></i> Order on Fiverr <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+      <!-- 18. Fiverr: Meta Ads Facebook Instagram -->
+      <article class="gig-card" data-platform="fiverr" data-category="ppc" data-keywords="fiverr meta ads facebook instagram campaigns social media ads sales leads">
+        <div class="gig-card-cover">
+          <img src="/assets/images/gigs/fiverr-meta-ads-facebook-instagram.webp" alt="Set Up and Manage Meta Ads Campaigns on Facebook and Instagram Fiverr" loading="lazy" />
+          <span class="cover-platform-badge badge-fiverr"><i class="fas fa-bolt"></i> Fiverr Gig</span>
+          <span class="cover-category-badge">Paid Ads &amp; Social</span>
+        </div>
+        <div class="gig-card-body">
+          <h3 class="gig-card-title">
+            <a href="https://www.fiverr.com/mdlikhonahmed/set-up-and-manage-meta-ads-campaigns-on-facebook-and-instagram" target="_blank" rel="noopener">Set Up &amp; Manage Meta Ads on Facebook &amp; Instagram (Fiverr)</a>
+          </h3>
+          <div class="gig-rating-row" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <div class="gig-stars" aria-label="5 out of 5 stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="gig-rating-score" itemprop="ratingValue">5.0</span>
+            <span class="gig-rating-count">(<span itemprop="reviewCount">37</span>)</span>
+            <span class="gig-rating-badge badge-fiverr"><i class="fas fa-bolt"></i> Level Seller</span>
+          </div>
+          <p class="gig-card-desc">Laser-targeted Facebook and Instagram ad campaigns. We build custom audience segments, craft compelling ad copy, and structure conversion-focused retargeting funnels.</p>
+          <ul class="gig-features-list">
+            <li><i class="fas fa-circle-check"></i> High-intent demographic, behavior, and Lookalike audience modeling</li>
+            <li><i class="fas fa-circle-check"></i> Captivating headlines, persuasive copy, and call-to-action hooks</li>
+            <li><i class="fas fa-circle-check"></i> Retargeting funnel configuration to convert visitors into buyers</li>
+          </ul>
+          <div class="gig-meta-info">
+            <span><i class="fas fa-shield-halved"></i> Fiverr Protection</span>
+            <span><i class="fas fa-clock"></i> 4 - 6 Days Setup</span>
+          </div>
+                    <div class="gig-pricing-row" itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+            <meta itemprop="priceCurrency" content="USD" />
+            <meta itemprop="lowPrice" content="120" />
+            <meta itemprop="highPrice" content="450" />
+            <meta itemprop="offerCount" content="3" />
+            <link itemprop="url" href="https://www.fiverr.com/mdlikhonahmed/set-up-and-manage-meta-ads-campaigns-on-facebook-and-instagram" />
+            <span class="gig-pricing-label"><i class="fas fa-tag"></i> Price Range:</span>
+            <div class="gig-pricing-value">
+              <span itemprop="price">$120 – $450</span>
+              <span class="gig-pricing-currency">USD</span>
+            </div>
+          </div>
+          <a href="https://www.fiverr.com/mdlikhonahmed/set-up-and-manage-meta-ads-campaigns-on-facebook-and-instagram" target="_blank" rel="noopener" class="btn-order-action action-fiverr">
+            <i class="fas fa-bolt"></i> Order on Fiverr <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================================
+     HOW ORDERING WORKS (Homepage pure white section)
+============================================================ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label label-primary label-dot">Escrow Protection</span>
+      <h2>How Ordering on <span class="text-grad">Upwork &amp; Fiverr</span> Works</h2>
+      <p>Transparent milestone delivery and complete payment security from initial checkout to final sign-off.</p>
+    </div>
+
+    <div class="process-step-grid">
+      <div class="process-step-card reveal d1">
+        <div class="process-badge">1</div>
         <h4>Select Your Service</h4>
         <p>Pick the exact project or gig matching your objective—from resolving Search Console index errors to a full monthly SEO plan or GTM server setup.</p>
       </div>
 
-      <div class="process-card">
-        <div class="process-step-num">2</div>
+      <div class="process-step-card reveal d2">
+        <div class="process-badge">2</div>
         <h4>Secure Escrow Deposit</h4>
         <p>Checkout safely on Upwork or Fiverr. Your payment is held securely in platform escrow. Zero funds are released until you review and approve the work.</p>
       </div>
 
-      <div class="process-card">
-        <div class="process-step-num">3</div>
+      <div class="process-step-card reveal d3">
+        <div class="process-badge">3</div>
         <h4>Direct Execution</h4>
         <p>Provide your access credentials and project brief. Our team starts immediately, maintaining direct communication and regular milestone updates.</p>
       </div>
 
-      <div class="process-card">
-        <div class="process-step-num">4</div>
+      <div class="process-step-card reveal d4">
+        <div class="process-badge">4</div>
         <h4>Approve &amp; Launch</h4>
         <p>Inspect deliverables, test setups, receive full documentation, and request any included revisions before releasing escrow payment.</p>
       </div>
@@ -1606,118 +2201,115 @@
 </section>
 
 <!-- ===========================================================
-     COMPARISON: ORDERING VIA UPWORK/FIVERR VS DIRECT CONTRACT
+     COMPARISON: MARKETPLACE VS DIRECT RETAINER (Homepage section-gray)
 ============================================================ -->
-<section class="container comparison-section">
-  <div style="text-align: center; max-width: 760px; margin: 0 auto;">
-    <span class="hero-kicker-pill"><span class="hero-kicker-dot"></span> Flexible Hiring Options</span>
-    <h3 style="font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 800; color: #ffffff; margin-top: 10px;">
-      Order via Freelance Platforms vs. Direct Agency Retainer
-    </h3>
-    <p style="color: #94a3b8; font-size: 1.05rem; line-height: 1.65;">
-      Choose the engagement model that best matches your billing, compliance, and project scope needs.
-    </p>
-  </div>
+<section class="section section-gray">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label label-primary label-dot">Flexible Engagement</span>
+      <h2>Platform Escrow vs. <span class="text-grad">Direct Agency Retainer</span></h2>
+      <p>Choose the engagement model that best matches your billing, compliance, and project scope needs.</p>
+    </div>
 
-  <div class="compare-grid">
-    <div class="compare-card">
-      <div class="compare-card-head">
+    <div class="compare-grid">
+      <div class="compare-card reveal d1">
         <h4>Ordering via Upwork &amp; Fiverr</h4>
-        <p>Ideal for defined projects, one-off fixes, and clients requiring third-party payment escrow.</p>
+        <p>Best for defined projects, one-off fixes, and clients requiring third-party payment escrow.</p>
+        <ul class="compare-list">
+          <li><i class="fas fa-circle-check"></i> <strong>Escrow Protection:</strong> Platform holds funds until deliverables are verified</li>
+          <li><i class="fas fa-circle-check"></i> <strong>Pre-Packaged Scopes:</strong> Fixed deliverables, predictable timelines, and transparent pricing</li>
+          <li><i class="fas fa-circle-check"></i> <strong>Built-in Dispute Mediation:</strong> Guaranteed compliance with platform terms</li>
+          <li><i class="fas fa-circle-check"></i> <strong>Flexible Billing:</strong> Pay with credit card, PayPal, or platform balance</li>
+          <li><i class="fas fa-circle-check"></i> <strong>Quick Start:</strong> Instant checkout without drafting separate legal agreements</li>
+        </ul>
       </div>
-      <ul class="compare-features-list">
-        <li><i class="fas fa-circle-check"></i> <strong>Escrow Protection:</strong> Platform holds funds until deliverables are verified</li>
-        <li><i class="fas fa-circle-check"></i> <strong>Pre-Packaged Scopes:</strong> Fixed deliverables, predictable timelines, and transparent pricing</li>
-        <li><i class="fas fa-circle-check"></i> <strong>Built-in Dispute Mediation:</strong> Guaranteed compliance with platform terms</li>
-        <li><i class="fas fa-circle-check"></i> <strong>Flexible Billing:</strong> Pay with credit card, PayPal, or platform balance</li>
-        <li><i class="fas fa-circle-check"></i> <strong>Quick Start:</strong> Instant checkout without drafting separate legal agreements</li>
-      </ul>
-    </div>
 
-    <div class="compare-card card-featured">
-      <div class="compare-card-head">
+      <div class="compare-card card-featured reveal d2">
         <h4>Direct Agency Contract with A1 Technovation</h4>
-        <p>Ideal for multi-month retainers, custom enterprise architectures, and bespoke growth initiatives.</p>
+        <p>Best for multi-month retainers, custom enterprise architectures, and bespoke growth initiatives.</p>
+        <ul class="compare-list">
+          <li><i class="fas fa-circle-check"></i> <strong>Zero Platform Service Fees:</strong> Save 5% - 10% on marketplace processing charges</li>
+          <li><i class="fas fa-circle-check"></i> <strong>Custom Scope Retainers:</strong> Fully tailored multi-channel SEO, Ads &amp; Development retainers</li>
+          <li><i class="fas fa-circle-check"></i> <strong>Direct Wire / Bank Invoicing:</strong> Corporate wire, ACH, Wise, and bank transfers</li>
+          <li><i class="fas fa-circle-check"></i> <strong>Dedicated Project Manager:</strong> Dedicated Slack/WhatsApp channel with real-time access</li>
+          <li><i class="fas fa-circle-check"></i> <strong>Custom Master Services Agreement (MSA) &amp; NDA:</strong> Tailored enterprise legal compliance</li>
+        </ul>
       </div>
-      <ul class="compare-features-list">
-        <li><i class="fas fa-circle-check"></i> <strong>Zero Platform Service Fees:</strong> Save 5% - 10% on marketplace processing charges</li>
-        <li><i class="fas fa-circle-check"></i> <strong>Custom Scope Retainers:</strong> Fully tailored multi-channel SEO, Ads &amp; Development retainers</li>
-        <li><i class="fas fa-circle-check"></i> <strong>Direct Wire / Bank Invoicing:</strong> Corporate wire, ACH, Wise, and bank transfers</li>
-        <li><i class="fas fa-circle-check"></i> <strong>Dedicated Project Manager:</strong> Dedicated Slack/WhatsApp channel with real-time access</li>
-        <li><i class="fas fa-circle-check"></i> <strong>Custom Master Services Agreement (MSA) &amp; NDA:</strong> Tailored enterprise legal compliance</li>
-      </ul>
     </div>
   </div>
 </section>
 
 <!-- ===========================================================
-     FREQUENTLY ASKED QUESTIONS
+     FREQUENTLY ASKED QUESTIONS (Native homepage FAQ accordion)
 ============================================================ -->
-<section class="container faq-section">
-  <div style="text-align: center; max-width: 760px; margin: 0 auto;">
-    <span class="hero-kicker-pill"><span class="hero-kicker-dot"></span> Common Questions</span>
-    <h3 style="font-size: clamp(1.8rem, 3.2vw, 2.4rem); font-weight: 800; color: #ffffff; margin-top: 10px;">
-      Frequently Asked Questions
-    </h3>
-    <p style="color: #94a3b8; font-size: 1.05rem; line-height: 1.65;">
-      Everything you need to know about placing orders, milestone security, and delivery.
-    </p>
-  </div>
-
-  <div class="faq-grid">
-    <div class="faq-item">
-      <h5><i class="fas fa-circle-question"></i> How does the escrow protection work on Upwork and Fiverr?</h5>
-      <p>When you purchase a project or gig, your payment is placed safely into platform escrow. A1 Technovation only receives the funds once we complete all agreed deliverables and you review and formally approve the milestone.</p>
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label label-primary label-dot">FAQ</span>
+      <h2>Frequently Asked <span class="text-grad">Questions</span></h2>
     </div>
 
-    <div class="faq-item">
-      <h5><i class="fas fa-circle-question"></i> What if I need a custom package not listed in the catalog?</h5>
-      <p>You can message us directly on Upwork, Fiverr, or WhatsApp with your exact requirements. We will prepare and submit a custom milestone proposal tailored specifically to your website and marketing goals.</p>
-    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">How does the escrow protection work on Upwork and Fiverr? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a">When you purchase a project or gig, your payment is placed safely into platform escrow. A1 Technovation only receives the funds once we complete all agreed deliverables and you review and formally approve the milestone.</div>
+      </div>
 
-    <div class="faq-item">
-      <h5><i class="fas fa-circle-question"></i> Are revisions included in the gig deliverables?</h5>
-      <p>Yes. Every gig and project includes revision rounds. If any implementation, audit detail, or configuration requires adjustment to meet the agreed scope, we update it promptly at no additional cost.</p>
-    </div>
+      <div class="faq-item">
+        <div class="faq-q">What if I need a custom package not listed in the catalog? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a">You can message us directly on Upwork, Fiverr, or WhatsApp with your exact requirements. We will prepare and submit a custom milestone proposal tailored specifically to your website and marketing goals.</div>
+      </div>
 
-    <div class="faq-item">
-      <h5><i class="fas fa-circle-question"></i> How do I provide site access securely?</h5>
-      <p>Once you place your order, you can grant delegate or user access via Google Search Console, Google Tag Manager, Google Ads, Meta Business Manager, or WordPress admin using standard invite permissions without sharing root master passwords.</p>
-    </div>
+      <div class="faq-item">
+        <div class="faq-q">Are revisions included in the gig deliverables? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a">Yes. Every gig and project includes revision rounds. If any implementation, audit detail, or configuration requires adjustment to meet the agreed scope, we update it promptly at no additional cost.</div>
+      </div>
 
-    <div class="faq-item">
-      <h5><i class="fas fa-circle-question"></i> Can we transition from Upwork or Fiverr to a direct agency retainer?</h5>
-      <p>Yes, while fully respecting platform terms of service. For long-term enterprise retainers, clients often start with a defined project on Upwork or Fiverr to verify our work, then proceed with comprehensive multi-month engagements.</p>
-    </div>
+      <div class="faq-item">
+        <div class="faq-q">How do I provide site access securely? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a">Once you place your order, you can grant delegate or user access via Google Search Console, Google Tag Manager, Google Ads, Meta Business Manager, or WordPress admin using standard invite permissions without sharing root master passwords.</div>
+      </div>
 
-    <div class="faq-item">
-      <h5><i class="fas fa-circle-question"></i> What is your response time after placing an order?</h5>
-      <p>We typically review orders and confirm requirements within 1 to 4 hours during business days. For urgent technical fixes (such as severe Search Console crawl blocks or broken tracking), work begins immediately upon access confirmation.</p>
+      <div class="faq-item">
+        <div class="faq-q">Can we transition from Upwork or Fiverr to a direct agency retainer? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a">Yes, while fully respecting platform terms of service. For long-term enterprise retainers, clients often start with a defined project on Upwork or Fiverr to verify our work, then proceed with comprehensive multi-month engagements.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What is your response time after placing an order? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a">We typically review orders and confirm requirements within 1 to 4 hours during business days. For urgent technical fixes (such as severe Search Console crawl blocks or broken tracking), work begins immediately upon access confirmation.</div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ===========================================================
-     HIGH-CONTRAST CTA CARD (Mandated by GEMINI.md)
+     CTA WRAP (Exact homepage cta-wrap section)
 ============================================================ -->
-<div class="container">
-  <div class="article-cta-card">
-    <span class="hero-kicker-pill" style="margin-bottom: 14px;"><span class="hero-kicker-dot"></span> Need a Custom Scope?</span>
-    <h3 style="font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 800;">Not Sure Which Gig Fits Your Website?</h3>
-    <p>Message us directly on WhatsApp or book a free 30-minute discovery call. We'll audit your setup, identify your biggest growth bottlenecks, and recommend the exact gig or custom milestone package for your business.</p>
-    <div class="cta-btns">
-      <a href="https://wa.me/8801799976295" target="_blank" rel="noopener" class="btn-direct-chat">
-        <i class="fab fa-whatsapp"></i> Chat on WhatsApp (Instant Response)
-      </a>
-      <a href="/pages/contact" class="btn-platform-upwork" style="background-color: #2563eb;">
-        <i class="fas fa-envelope"></i> Request Custom Proposal
-      </a>
+<section class="cta-wrap">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <div class="cta-inner reveal">
+      <span class="label label-light label-dot">Need a Custom Scope or Package?</span>
+      <h2>Not Sure Which Gig Fits Your <span class="text-grad-hero">Website?</span></h2>
+      <p>Message us directly on WhatsApp or book a free 30-minute discovery call. We will audit your setup, identify your biggest growth bottlenecks, and recommend the exact gig or custom milestone package for your business.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/8801799976295" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+          <i class="fab fa-whatsapp"></i> Chat on WhatsApp <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="/pages/contact" class="btn btn-ghost btn-lg">Request Custom Proposal</a>
+      </div>
+      <div class="cta-trust">
+        <div class="cta-trust-item"><i class="fas fa-check-circle"></i> 100% Escrow Protection</div>
+        <div class="cta-trust-item"><i class="fas fa-check-circle"></i> Milestone Delivery</div>
+        <div class="cta-trust-item"><i class="fas fa-check-circle"></i> Senior-Led Execution</div>
+      </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- ===========================================================
-     GLOBAL FOOTER (Exact home page canonical footer)
+     GLOBAL FOOTER (Exact canonical footer from index.html)
 ============================================================ -->
 <footer class="footer">
   <div class="container">
@@ -1820,7 +2412,7 @@
 
 <!-- Core Scripts -->
 <script src="/js/main.min.js" defer></script>
-<script src="/js/whatsapp-chat.js" defer></script>
+<script src="/js/whatsapp-chat.js?v=3.0" defer></script>
 
 <!-- Interactive Filter & Search Script -->
 <script>
@@ -1842,8 +2434,10 @@
         const platform = card.getAttribute('data-platform');
         const category = card.getAttribute('data-category');
         const keywords = card.getAttribute('data-keywords') || '';
-        const title = card.querySelector('.gig-card-title').textContent.toLowerCase();
-        const desc = card.querySelector('.gig-card-desc').textContent.toLowerCase();
+        const titleEl = card.querySelector('.gig-card-title');
+        const descEl = card.querySelector('.gig-card-desc');
+        const title = titleEl ? titleEl.textContent.toLowerCase() : '';
+        const desc = descEl ? descEl.textContent.toLowerCase() : '';
 
         const matchPlatform = (currentPlatform === 'all') || (platform === currentPlatform);
         const matchCategory = (currentCategory === 'all') || (category === currentCategory);

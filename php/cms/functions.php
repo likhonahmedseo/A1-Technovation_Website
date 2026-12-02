@@ -3898,6 +3898,10 @@ function cms_ensure_contact_submissions_schema(): bool
         'country_name' => "ALTER TABLE contact_submissions ADD COLUMN country_name VARCHAR(80) DEFAULT NULL AFTER country_code",
         'user_agent' => "ALTER TABLE contact_submissions ADD COLUMN user_agent VARCHAR(255) DEFAULT NULL AFTER country_name",
         'status' => "ALTER TABLE contact_submissions ADD COLUMN status VARCHAR(32) NOT NULL DEFAULT 'new' AFTER user_agent",
+        'reply_count' => "ALTER TABLE contact_submissions ADD COLUMN reply_count INT UNSIGNED NOT NULL DEFAULT 0 AFTER status",
+        'last_replied_at' => "ALTER TABLE contact_submissions ADD COLUMN last_replied_at TIMESTAMP NULL DEFAULT NULL AFTER reply_count",
+        'last_reply_subject' => "ALTER TABLE contact_submissions ADD COLUMN last_reply_subject VARCHAR(255) NULL DEFAULT NULL AFTER last_replied_at",
+        'last_reply_by' => "ALTER TABLE contact_submissions ADD COLUMN last_reply_by VARCHAR(100) NULL DEFAULT NULL AFTER last_reply_subject",
         'created_at' => "ALTER TABLE contact_submissions ADD COLUMN created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP AFTER status",
         'updated_at' => "ALTER TABLE contact_submissions ADD COLUMN updated_at TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP AFTER created_at",
     ];
@@ -3906,6 +3910,26 @@ function cms_ensure_contact_submissions_schema(): bool
         if (!cms_column_exists('contact_submissions', $column)) {
             $pdo->exec($sql);
         }
+    }
+
+    try {
+        $pdo->exec("CREATE TABLE IF NOT EXISTS contact_submission_replies (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            submission_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+            admin_id INT UNSIGNED NOT NULL DEFAULT 0,
+            admin_name VARCHAR(100) NOT NULL DEFAULT '',
+            to_email VARCHAR(190) NOT NULL DEFAULT '',
+            to_name VARCHAR(150) NOT NULL DEFAULT '',
+            subject VARCHAR(255) NOT NULL DEFAULT '',
+            message TEXT NOT NULL,
+            sent_status VARCHAR(32) NOT NULL DEFAULT 'sent',
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY idx_csr_submission_id (submission_id),
+            KEY idx_csr_created_at (created_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    } catch (Throwable $exception) {
+        // Fallback if DB table check cannot execute
     }
 
     return true;
@@ -4017,6 +4041,271 @@ function cms_export_contact_submissions_csv(array $ids = []): string
 
     return (string) $csv;
 }
+
+function cms_get_contact_submission(int $id): ?array
+{
+    if ($id <= 0 || !cms_ensure_contact_submissions_schema()) {
+        return null;
+    }
+    try {
+        $stmt = cms_db()->prepare('SELECT * FROM contact_submissions WHERE id = :id LIMIT 1');
+        $stmt->execute([':id' => $id]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return is_array($row) ? $row : null;
+    } catch (Throwable $e) {
+        return null;
+    }
+}
+
+function cms_get_contact_submission_replies(int $submissionId): array
+{
+    if ($submissionId <= 0 || !cms_ensure_contact_submissions_schema()) {
+        return [];
+    }
+    try {
+        $stmt = cms_db()->prepare('SELECT * FROM contact_submission_replies WHERE submission_id = :id ORDER BY created_at DESC');
+        $stmt->execute([':id' => $submissionId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    } catch (Throwable $e) {
+        return [];
+    }
+}
+
+function cms_build_contact_reply_html(string $toName, string $replyMessage, ?array $originalSubmission = null, bool $quoteOriginal = true): string
+{
+    $safeName = htmlspecialchars($toName !== '' ? $toName : 'there', ENT_QUOTES, 'UTF-8');
+    $greeting = '<p style="margin:0 0 16px;font-size:16px;font-weight:700;color:#0f172a">Hi ' . $safeName . ',</p>';
+    
+    // Format message paragraphs
+    $cleanedMsg = trim($replyMessage);
+    $escapedMsg = htmlspecialchars($cleanedMsg, ENT_QUOTES, 'UTF-8');
+    $paragraphs = preg_split('/\r\n\r\n|\n\n/', $escapedMsg);
+    $bodyHtml = '';
+    foreach ($paragraphs as $p) {
+        $p = trim($p);
+        if ($p !== '') {
+            $bodyHtml .= '<p style="margin:0 0 16px;line-height:1.75;color:#334155">' . nl2br($p) . '</p>';
+        }
+    }
+
+    $quoteHtml = '';
+    if ($quoteOriginal && is_array($originalSubmission) && !empty($originalSubmission['message'])) {
+        $origName = htmlspecialchars((string) ($originalSubmission['full_name'] ?? 'Client'), ENT_QUOTES, 'UTF-8');
+        $origEmail = htmlspecialchars((string) ($originalSubmission['email'] ?? ''), ENT_QUOTES, 'UTF-8');
+        $origService = htmlspecialchars((string) ($originalSubmission['service_interest'] ?? 'General inquiry'), ENT_QUOTES, 'UTF-8');
+        $origDate = htmlspecialchars(cms_format_date((string) ($originalSubmission['created_at'] ?? ''), 'M j, Y \a\t g:i A'), ENT_QUOTES, 'UTF-8');
+        $origMsg = nl2br(htmlspecialchars(trim((string) $originalSubmission['message']), ENT_QUOTES, 'UTF-8'));
+
+        $quoteHtml = <<<HTML
+        <div style="margin:28px 0 20px;padding:18px 22px;background:#f8fafc;border-left:4px solid #2563eb;border-radius:0 12px 12px 0;border-top:1px solid #e2e8f0;border-right:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0">
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#2563eb;margin-bottom:8px">Original Inquiry Details</div>
+          <div style="font-size:13px;color:#475569;margin-bottom:4px"><strong>From:</strong> {$origName} &lt;{$origEmail}&gt;</div>
+          <div style="font-size:13px;color:#475569;margin-bottom:4px"><strong>Date Received:</strong> {$origDate}</div>
+          <div style="font-size:13px;color:#475569;margin-bottom:12px"><strong>Service:</strong> {$origService}</div>
+          <div style="font-size:13px;color:#334155;line-height:1.7;padding-top:8px;border-top:1px dashed #cbd5e1">{$origMsg}</div>
+        </div>
+HTML;
+    }
+
+    return <<<HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0;padding:0;background:#090d16;font-family:'Plus Jakarta Sans',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#090d16;padding:36px 16px">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;background:#0f172a;border-radius:18px;overflow:hidden;border:1px solid #1e293b;box-shadow:0 24px 60px rgba(0,0,0,0.5)">
+          <tr>
+            <td style="padding:28px 36px;background:linear-gradient(145deg,#060b18 0%,#0d1526 55%,#160826 100%);border-bottom:1px solid #1e293b">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td>
+                    <a href="https://a1technovation.com" target="_blank" style="text-decoration:none;display:inline-block">
+                      <img src="https://a1technovation.com/assets/images/A1Technovation-Dark-Background.png" alt="A1 Technovation" width="165" style="display:block;border:0;height:auto;max-width:100%" />
+                    </a>
+                  </td>
+                  <td align="right">
+                    <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(37,99,235,0.2);color:#38bdf8;font-size:11px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;border:1px solid rgba(56,189,248,0.3)">
+                      Direct Response
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:36px 36px 28px;background:#ffffff;color:#1e293b;font-size:15px;line-height:1.75">
+              {$greeting}
+              <div style="color:#334155;font-size:15px;line-height:1.75;margin-bottom:24px">
+                {$bodyHtml}
+              </div>
+              {$quoteHtml}
+              <div style="margin-top:28px;padding-top:20px;border-top:1px solid #e2e8f0;color:#1e293b">
+                <p style="margin:0 0 4px;font-size:14px;color:#64748b">Best regards,</p>
+                <p style="margin:0 0 2px;font-size:16px;font-weight:700;color:#0f172a">A1 Technovation Team</p>
+                <p style="margin:0 0 14px;font-size:13px;color:#2563eb;font-weight:600">Digital Marketing &amp; Technical SEO Agency</p>
+                <div style="display:inline-block">
+                  <a href="https://wa.me/8801799976295" target="_blank" style="display:inline-block;padding:8px 16px;background:#25d366;color:#ffffff;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;letter-spacing:0.02em">
+                    💬 Chat on WhatsApp (+880 1799-976295)
+                  </a>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px 36px;background:#090d16;border-top:1px solid #1e293b;color:#94a3b8;font-size:12px;line-height:1.6;text-align:center">
+              <p style="margin:0 0 8px;color:#cbd5e1;font-weight:600">A1 Technovation &mdash; 35/A Srijoni Road, Ibrahimpur, Dhaka Cantonment, Dhaka 1206</p>
+              <p style="margin:0 0 12px;color:#64748b">
+                Phone: <a href="tel:+8801799976295" style="color:#38bdf8;text-decoration:none">+880 1799-976295</a> &bull; 
+                Email: <a href="mailto:info.a1technovation@gmail.com" style="color:#38bdf8;text-decoration:none">info.a1technovation@gmail.com</a> &bull; 
+                Web: <a href="https://a1technovation.com" target="_blank" style="color:#38bdf8;text-decoration:none">a1technovation.com</a>
+              </p>
+              <p style="margin:0;color:#475569;font-size:11px">&copy; 2026 A1 Technovation. All rights reserved.</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+HTML;
+}
+
+function cms_send_contact_reply(
+    int $submissionId,
+    string $toEmail,
+    string $toName,
+    string $subject,
+    string $message,
+    bool $quoteOriginal = true,
+    bool $markReviewed = true
+): array {
+    $toEmail = trim($toEmail);
+    $toName = trim($toName);
+    $subject = trim($subject);
+    $message = trim($message);
+
+    if ($toEmail === '' || !filter_var($toEmail, FILTER_VALIDATE_EMAIL)) {
+        return ['success' => false, 'error' => 'A valid recipient email address is required.'];
+    }
+    if ($subject === '') {
+        return ['success' => false, 'error' => 'Email subject cannot be empty.'];
+    }
+    if ($message === '') {
+        return ['success' => false, 'error' => 'Reply message cannot be empty.'];
+    }
+
+    $submission = $submissionId > 0 ? cms_get_contact_submission($submissionId) : null;
+    if ($toName === '' && is_array($submission)) {
+        $toName = (string) ($submission['full_name'] ?? '');
+    }
+
+    $html = cms_build_contact_reply_html($toName, $message, $submission, $quoteOriginal);
+    
+    // Plain text alternative
+    $text = "Hi " . ($toName !== '' ? $toName : 'there') . ",\n\n" . $message . "\n\n";
+    $text .= "---\nBest regards,\nA1 Technovation Team\nPhone / WhatsApp: +880 1799-976295\nWeb: https://a1technovation.com\n35/A Srijoni Road, Dhaka Cantonment, Dhaka 1206, Bangladesh\n\n";
+    if ($quoteOriginal && is_array($submission) && !empty($submission['message'])) {
+        $text .= "--- Original Inquiry ---\n";
+        $text .= "From: " . ($submission['full_name'] ?? '') . " <" . ($submission['email'] ?? '') . ">\n";
+        $text .= "Date: " . ($submission['created_at'] ?? '') . "\n";
+        $text .= "Service: " . ($submission['service_interest'] ?? 'General inquiry') . "\n";
+        $text .= "Message:\n" . preg_replace('/^/m', '> ', trim((string) $submission['message'])) . "\n";
+    }
+
+    $currentAdmin = cms_current_admin();
+    $adminName = is_array($currentAdmin) ? (string) ($currentAdmin['name'] ?? $currentAdmin['username'] ?? 'Admin') : 'Admin';
+    $adminId = is_array($currentAdmin) ? (int) ($currentAdmin['id'] ?? 0) : 0;
+    $adminEmail = is_array($currentAdmin) ? (string) ($currentAdmin['email'] ?? '') : '';
+
+    $mailSettings = cms_newsletter_mail_settings();
+    $mailConfig = (array) ($mailSettings['mail'] ?? []);
+    $fromEmail = trim((string) ($mailConfig['from_email'] ?? ''));
+    if ($fromEmail === '') {
+        $fromEmail = 'info@a1technovation.com';
+    }
+    $fromName = trim((string) ($mailConfig['from_name'] ?? 'A1 Technovation'));
+    if ($fromName === '') {
+        $fromName = 'A1 Technovation';
+    }
+
+    $replyToEmail = filter_var($adminEmail, FILTER_VALIDATE_EMAIL) ? $adminEmail : 'info.a1technovation@gmail.com';
+    $replyToName = $adminName !== '' ? $adminName . ' via A1 Technovation' : 'A1 Technovation Team';
+
+    $mailPayload = [
+        'from_email' => $fromEmail,
+        'from_name' => $fromName,
+        'to_email' => $toEmail,
+        'to_name' => $toName,
+        'reply_to_email' => $replyToEmail,
+        'reply_to_name' => $replyToName,
+        'subject' => $subject,
+        'html' => $html,
+        'text' => $text,
+    ];
+
+    try {
+        cms_send_mail_message($mailPayload);
+    } catch (Throwable $e) {
+        error_log('[cms_send_contact_reply] Mail delivery error: ' . $e->getMessage());
+        return [
+            'success' => false,
+            'error' => 'Mail delivery notice: ' . $e->getMessage() . '. Check SMTP / mail transport configuration in config/cms.php or contact-form.php.',
+        ];
+    }
+
+    // Record reply in contact_submission_replies
+    try {
+        $pdo = cms_try_db();
+        if ($pdo instanceof PDO) {
+            $stmt = $pdo->prepare("INSERT INTO contact_submission_replies 
+                (submission_id, admin_id, admin_name, to_email, to_name, subject, message, sent_status, created_at) 
+                VALUES (:sub_id, :admin_id, :admin_name, :to_email, :to_name, :subject, :message, 'sent', CURRENT_TIMESTAMP)");
+            $stmt->execute([
+                ':sub_id' => $submissionId,
+                ':admin_id' => $adminId,
+                ':admin_name' => $adminName,
+                ':to_email' => $toEmail,
+                ':to_name' => $toName,
+                ':subject' => $subject,
+                ':message' => $message,
+            ]);
+
+            if ($submissionId > 0) {
+                $statusSql = $markReviewed ? ", status = 'reviewed'" : "";
+                $upStmt = $pdo->prepare("UPDATE contact_submissions 
+                    SET reply_count = reply_count + 1, 
+                        last_replied_at = CURRENT_TIMESTAMP, 
+                        last_reply_subject = :subject, 
+                        last_reply_by = :admin_name
+                        {$statusSql}
+                    WHERE id = :id");
+                $upStmt->execute([
+                    ':subject' => $subject,
+                    ':admin_name' => $adminName,
+                    ':id' => $submissionId,
+                ]);
+            }
+        }
+    } catch (Throwable $dbErr) {
+        error_log('[cms_send_contact_reply] DB log error: ' . $dbErr->getMessage());
+    }
+
+    cms_log_activity('email_reply_sent', 'mail', $submissionId, "Sent reply to {$toEmail}: {$subject}");
+
+    return [
+        'success' => true,
+        'message' => "Email reply sent successfully to {$toEmail}.",
+        'replied_at' => date('M j, Y 	 g:i A'),
+        'admin_name' => $adminName,
+    ];
+}
+
 
 // ─── Custom post types ────────────────────────────────────────────────────────
 
@@ -4631,6 +4920,528 @@ function cms_write_htaccess_redirects(array $redirects): void
     if (file_put_contents($path, $contents, LOCK_EX) === false) {
         throw new RuntimeException('Unable to write .htaccess to disk.');
     }
+}
+
+// ─── Extended SEO Audit & Content Analysis Suite ─────────────────────────────
+
+function cms_run_site_seo_audit(): array
+{
+    $pages = [];
+    $counts = [
+        'total_pages'     => 0,
+        'passed_checks'   => 0,
+        'warning_checks'  => 0,
+        'critical_checks' => 0,
+        'missing_title'   => 0,
+        'missing_desc'    => 0,
+        'missing_h1'      => 0,
+        'missing_alt'     => 0,
+        'missing_schema'  => 0,
+        'missing_canon'   => 0,
+        'missing_og'      => 0,
+        'thin_content'    => 0,
+        'total_words'     => 0,
+    ];
+
+    $auditItem = static function (
+        string $type,
+        string $title,
+        string $url,
+        string $html,
+        string $metaTitle,
+        string $metaDescription,
+        string $canonical,
+        string $editTarget,
+        string $editHref,
+        array $extra = []
+    ) use (&$pages, &$counts): void {
+        $counts['total_pages']++;
+        $issues = [];
+
+        // Clean plain text & word count
+        $plain = trim(preg_replace('/\s+/', ' ', strip_tags($html)) ?? '');
+        $words = $plain === '' ? 0 : str_word_count($plain);
+        $counts['total_words'] += $words;
+
+        // Effective Title
+        $effTitle = trim($metaTitle !== '' ? $metaTitle : $title);
+        if ($effTitle === '') {
+            $issues[] = ['severity' => 'bad', 'code' => 'title_missing', 'msg' => 'Missing meta title tag'];
+            $counts['missing_title']++;
+            $counts['critical_checks']++;
+        } elseif (mb_strlen($effTitle) < 30) {
+            $issues[] = ['severity' => 'warn', 'code' => 'title_short', 'msg' => 'Title is short (' . mb_strlen($effTitle) . ' chars, target 30–60)'];
+            $counts['warning_checks']++;
+        } elseif (mb_strlen($effTitle) > 65) {
+            $issues[] = ['severity' => 'warn', 'code' => 'title_long', 'msg' => 'Title may truncate in Google SERP (' . mb_strlen($effTitle) . ' chars, max 60)'];
+            $counts['warning_checks']++;
+        } else {
+            $counts['passed_checks']++;
+        }
+
+        // Effective Description
+        $effDesc = trim($metaDescription);
+        if ($effDesc === '') {
+            $issues[] = ['severity' => 'bad', 'code' => 'desc_missing', 'msg' => 'Missing meta description'];
+            $counts['missing_desc']++;
+            $counts['critical_checks']++;
+        } elseif (mb_strlen($effDesc) < 110) {
+            $issues[] = ['severity' => 'warn', 'code' => 'desc_short', 'msg' => 'Description is short (' . mb_strlen($effDesc) . ' chars, target 120–160)'];
+            $counts['warning_checks']++;
+        } elseif (mb_strlen($effDesc) > 165) {
+            $issues[] = ['severity' => 'warn', 'code' => 'desc_long', 'msg' => 'Description exceeds ideal length (' . mb_strlen($effDesc) . ' chars, max 160)'];
+            $counts['warning_checks']++;
+        } else {
+            $counts['passed_checks']++;
+        }
+
+        // H1 headings
+        $h1Count = preg_match_all('#<h1\b[^>]*>(.*?)</h1>#is', $html, $h1Matches);
+        $h1Text = $h1Count > 0 ? trim(strip_tags((string) ($h1Matches[1][0] ?? ''))) : '';
+        if ($h1Count === 0) {
+            $issues[] = ['severity' => 'bad', 'code' => 'h1_missing', 'msg' => 'Missing main <h1> heading'];
+            $counts['missing_h1']++;
+            $counts['critical_checks']++;
+        } elseif ($h1Count > 1) {
+            $issues[] = ['severity' => 'warn', 'code' => 'h1_multiple', 'msg' => 'Multiple (' . $h1Count . ') <h1> headings detected'];
+            $counts['warning_checks']++;
+        } else {
+            $counts['passed_checks']++;
+        }
+
+        // Images & Alt attributes
+        $imgTotal = preg_match_all('#<img\b[^>]*>#i', $html, $imgMatches);
+        $imgMissingAlt = 0;
+        if ($imgTotal > 0) {
+            foreach ($imgMatches[0] as $imgTag) {
+                if (preg_match('#\balt=["\'](.*?)["\']#i', (string) $imgTag, $altMatch) !== 1 || trim((string) ($altMatch[1] ?? '')) === '') {
+                    $imgMissingAlt++;
+                }
+            }
+        }
+        if ($imgMissingAlt > 0) {
+            $issues[] = ['severity' => 'warn', 'code' => 'img_missing_alt', 'msg' => $imgMissingAlt . ' image' . ($imgMissingAlt === 1 ? '' : 's') . ' missing descriptive alt text'];
+            $counts['missing_alt'] += $imgMissingAlt;
+            $counts['warning_checks']++;
+        } else {
+            $counts['passed_checks']++;
+        }
+
+        // Canonical URL
+        $effCanon = trim($canonical);
+        if ($effCanon === '') {
+            $issues[] = ['severity' => 'warn', 'code' => 'canon_missing', 'msg' => 'Missing explicit canonical link tag'];
+            $counts['missing_canon']++;
+            $counts['warning_checks']++;
+        } else {
+            $counts['passed_checks']++;
+        }
+
+        // Schema.org JSON-LD
+        $hasSchema = preg_match_all('#<script\b[^>]*application/ld\+json[^>]*>(.*?)</script>#is', $html, $schemaMatches) > 0;
+        $schemaTypes = [];
+        if ($hasSchema) {
+            foreach ($schemaMatches[1] as $schemaBody) {
+                if (preg_match('#"@type"\s*:\s*"([^"]+)"#i', (string) $schemaBody, $tm)) {
+                    $schemaTypes[] = $tm[1];
+                }
+            }
+        }
+        if (!$hasSchema) {
+            $issues[] = ['severity' => 'info', 'code' => 'schema_missing', 'msg' => 'No structured data (JSON-LD schema) found'];
+            $counts['missing_schema']++;
+        } else {
+            $counts['passed_checks']++;
+        }
+
+        // Open Graph tags
+        $hasOgTitle = preg_match('#<meta[^>]+property=["\']og:title["\']#i', $html) === 1;
+        $hasOgDesc  = preg_match('#<meta[^>]+property=["\']og:description["\']#i', $html) === 1;
+        $hasOg = $hasOgTitle && $hasOgDesc;
+        if (!$hasOg) {
+            $issues[] = ['severity' => 'warn', 'code' => 'og_missing', 'msg' => 'Missing complete Open Graph social sharing tags'];
+            $counts['missing_og']++;
+            $counts['warning_checks']++;
+        } else {
+            $counts['passed_checks']++;
+        }
+
+        // Content volume / Thin content (< 300 words, except sitemap/404)
+        $isUtility = in_array(basename($url), ['404.html', '404', 'sitemap.html', 'sitemap'], true);
+        if (!$isUtility && $words > 0 && $words < 300) {
+            $issues[] = ['severity' => 'warn', 'code' => 'thin_content', 'msg' => 'Thin content: only ' . $words . ' words (minimum recommended 300+)'];
+            $counts['thin_content']++;
+            $counts['warning_checks']++;
+        }
+
+        // Compute item status
+        $hasBad = false;
+        $hasWarn = false;
+        foreach ($issues as $iss) {
+            if ($iss['severity'] === 'bad') { $hasBad = true; }
+            if ($iss['severity'] === 'warn') { $hasWarn = true; }
+        }
+        $status = $hasBad ? 'bad' : ($hasWarn ? 'warn' : 'ok');
+
+        $pages[] = [
+            'type'             => $type,
+            'title'            => $effTitle,
+            'url'              => $url,
+            'meta_title'       => $effTitle,
+            'meta_desc'        => $effDesc,
+            'canonical'        => $effCanon,
+            'words'            => $words,
+            'h1_count'         => $h1Count,
+            'h1_text'          => $h1Text,
+            'img_total'        => $imgTotal,
+            'img_missing_alt'  => $imgMissingAlt,
+            'has_schema'       => $hasSchema,
+            'schema_types'     => array_values(array_unique($schemaTypes)),
+            'has_og'           => $hasOg,
+            'issues'           => $issues,
+            'status'           => $status,
+            'edit_target'      => $editTarget,
+            'edit_href'        => $editHref,
+        ];
+    };
+
+    // 1. Audit static pages
+    foreach (cms_get_static_pages_admin() as $staticPage) {
+        $path = (string) ($staticPage['path'] ?? '');
+        $abs = cms_root($path);
+        if (!is_file($abs)) {
+            continue;
+        }
+        $html = (string) file_get_contents($abs);
+        $url = (string) ($staticPage['url'] ?? '');
+        $override = cms_seo_override_for_url($url);
+
+        $mTitle = (string) ($override['meta_title'] ?: cms_static_page_title($html, $path));
+        $mDesc  = (string) ($override['meta_description'] ?: cms_static_page_meta_value($html, 'description'));
+        $mCanon = (string) ($override['canonical_url'] ?: cms_static_page_canonical($html, $url));
+
+        $auditItem(
+            'static',
+            (string) ($staticPage['title'] ?? $path),
+            $url,
+            $html,
+            $mTitle,
+            $mDesc,
+            $mCanon,
+            'static:' . rawurlencode($path),
+            cms_url('admin/static-editor.php?file=' . rawurlencode($path))
+        );
+    }
+
+    // 2. Audit CMS pages
+    if (cms_table_exists('cms_pages')) {
+        $cmsPages = cms_db()->query("SELECT * FROM cms_pages WHERE status='published' ORDER BY sort_order ASC, title ASC")->fetchAll() ?: [];
+        foreach ($cmsPages as $page) {
+            $url = cms_page_url((string) $page['slug'], (string) $page['page_type']);
+            $override = cms_seo_override_for_url($url);
+            $html = (string) ($page['custom_html'] ?? '');
+            $mTitle = (string) ($override['meta_title'] ?: $page['meta_title'] ?: $page['title']);
+            $mDesc  = (string) ($override['meta_description'] ?: $page['meta_description'] ?: $page['excerpt']);
+            $mCanon = (string) ($override['canonical_url'] ?: $page['canonical_url'] ?: $url);
+
+            $auditItem(
+                'page',
+                (string) $page['title'],
+                $url,
+                $html,
+                $mTitle,
+                $mDesc,
+                $mCanon,
+                'page:' . (int) $page['id'],
+                cms_url('admin/pages.php?edit=' . (int) $page['id'])
+            );
+        }
+    }
+
+    // 3. Audit Blog posts
+    foreach (cms_get_published_posts(500) as $post) {
+        $url = cms_blog_post_url((string) $post['slug']);
+        $override = cms_seo_override_for_url($url);
+        $html = (string) (($post['content_html'] ?? '') . "\n" . ($post['custom_html'] ?? ''));
+        $mTitle = (string) ($override['meta_title'] ?: $post['meta_title'] ?: $post['title']);
+        $mDesc  = (string) ($override['meta_description'] ?: $post['meta_description'] ?: $post['excerpt']);
+        $mCanon = (string) ($override['canonical_url'] ?: $url);
+
+        $auditItem(
+            'post',
+            (string) $post['title'],
+            $url,
+            $html,
+            $mTitle,
+            $mDesc,
+            $mCanon,
+            'post:' . (int) $post['id'],
+            cms_url('admin/blogs.php?edit=' . (int) $post['id'])
+        );
+    }
+
+    // Calculate overall health score
+    $totalChecks = $counts['passed_checks'] + $counts['warning_checks'] + ($counts['critical_checks'] * 2);
+    $earnedScore = $counts['passed_checks'] + ($counts['warning_checks'] * 0.5);
+    $score = $totalChecks > 0 ? (int) round(($earnedScore / $totalChecks) * 100) : 100;
+    $score = max(0, min(100, $score));
+
+    if ($score >= 95) {
+        $grade = 'A+';
+    } elseif ($score >= 85) {
+        $grade = 'A';
+    } elseif ($score >= 75) {
+        $grade = 'B';
+    } elseif ($score >= 60) {
+        $grade = 'C';
+    } elseif ($score >= 45) {
+        $grade = 'D';
+    } else {
+        $grade = 'F';
+    }
+
+    return [
+        'score'  => $score,
+        'grade'  => $grade,
+        'counts' => $counts,
+        'pages'  => $pages,
+    ];
+}
+
+function cms_analyze_content_seo(string $html, string $focusKeyword = ''): array
+{
+    $plain = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($html), ENT_QUOTES, 'UTF-8')) ?? '');
+    $words = str_word_count($plain, 1);
+    $wordCount = count($words);
+    $charCount = mb_strlen($plain);
+    $sentenceCount = max(1, (int) preg_match_all('/[.!?]+(?:\s|$)/u', $plain));
+    $paragraphCount = max(1, (int) preg_match_all('/<(?:p|div|section|article)\b/i', $html));
+    $readingTimeMin = max(1, (int) ceil($wordCount / 200));
+
+    // Flesch Reading Ease score
+    $syllableEstimate = 0;
+    foreach ($words as $w) {
+        $cleanedWord = strtolower(preg_replace('/[^a-z]/i', '', (string) $w) ?? '');
+        if ($cleanedWord === '') { continue; }
+        $syllables = max(1, (int) preg_match_all('/[aeiouy]{1,2}/i', $cleanedWord));
+        if (str_ends_with($cleanedWord, 'e') && !str_ends_with($cleanedWord, 'le') && $syllables > 1) {
+            $syllables--;
+        }
+        $syllableEstimate += $syllables;
+    }
+    $asl = $wordCount > 0 ? ($wordCount / $sentenceCount) : 0;
+    $asw = $wordCount > 0 ? ($syllableEstimate / $wordCount) : 0;
+    $flesch = $wordCount > 10 ? round(206.835 - (1.015 * $asl) - (84.6 * $asw), 1) : 70.0;
+    $flesch = max(0.0, min(100.0, $flesch));
+
+    if ($flesch >= 90) { $readingLevel = 'Very Easy (5th grade)'; }
+    elseif ($flesch >= 80) { $readingLevel = 'Easy (6th grade)'; }
+    elseif ($flesch >= 70) { $readingLevel = 'Fairly Easy (7th grade)'; }
+    elseif ($flesch >= 60) { $readingLevel = 'Standard (8th–9th grade)'; }
+    elseif ($flesch >= 50) { $readingLevel = 'Fairly Difficult (High School)'; }
+    elseif ($flesch >= 30) { $readingLevel = 'Difficult (College)'; }
+    else { $readingLevel = 'Very Difficult (Graduate)'; }
+
+    // Headings hierarchy
+    $headings = [];
+    $headingIssues = [];
+    if (preg_match_all('/<(h[1-6])\b[^>]*>(.*?)<\/\1>/is', $html, $hm, PREG_SET_ORDER)) {
+        $lastLevel = 0;
+        $h1Found = 0;
+        foreach ($hm as $h) {
+            $tag = strtolower((string) $h[1]);
+            $level = (int) substr($tag, 1);
+            $text = trim(strip_tags((string) $h[2]));
+            if ($level === 1) { $h1Found++; }
+            if ($lastLevel > 0 && ($level - $lastLevel) > 1) {
+                $headingIssues[] = 'Skipped heading level from <h' . $lastLevel . '> directly to <' . $tag . '>';
+            }
+            $lastLevel = $level;
+            $headings[] = ['tag' => $tag, 'level' => $level, 'text' => $text];
+        }
+        if ($h1Found === 0) {
+            $headingIssues[] = 'Missing <h1> tag in content.';
+        } elseif ($h1Found > 1) {
+            $headingIssues[] = 'Multiple (' . $h1Found . ') <h1> tags found in content.';
+        }
+    }
+
+    // Keyword density
+    $stopWords = array_flip([
+        'the','be','to','of','and','a','in','that','have','i','it','for','not','on','with','he','as','you','do','at',
+        'this','but','his','by','from','they','we','say','her','she','or','an','will','my','one','all','would','there',
+        'their','what','so','up','out','if','about','who','get','which','go','me','when','make','can','like','time','no',
+        'just','him','know','take','people','into','year','your','good','some','could','them','see','other','than','then',
+        'now','look','only','come','its','over','think','also','back','after','use','two','how','our','work','first','well',
+        'way','even','new','want','because','any','these','give','day','most','us','is','are','was','were','has','been'
+    ]);
+
+    $cleanWords = [];
+    foreach ($words as $w) {
+        $wLower = strtolower(trim((string) $w));
+        if (strlen($wLower) >= 3 && !isset($stopWords[$wLower]) && !is_numeric($wLower)) {
+            $cleanWords[] = $wLower;
+        }
+    }
+
+    // 1-word frequency
+    $singleWordCounts = array_count_values($cleanWords);
+    arsort($singleWordCounts);
+    $topSingle = [];
+    foreach (array_slice($singleWordCounts, 0, 10, true) as $k => $v) {
+        $topSingle[] = ['keyword' => $k, 'count' => $v, 'density' => $wordCount > 0 ? round(($v / $wordCount) * 100, 2) : 0];
+    }
+
+    // 2-word phrase frequency
+    $twoWordPhrases = [];
+    for ($i = 0; $i < count($cleanWords) - 1; $i++) {
+        $phrase = $cleanWords[$i] . ' ' . $cleanWords[$i + 1];
+        $twoWordPhrases[] = $phrase;
+    }
+    $twoWordCounts = array_count_values($twoWordPhrases);
+    arsort($twoWordCounts);
+    $topDouble = [];
+    foreach (array_slice($twoWordCounts, 0, 8, true) as $k => $v) {
+        if ($v > 1) {
+            $topDouble[] = ['keyword' => $k, 'count' => $v, 'density' => $wordCount > 0 ? round((($v * 2) / $wordCount) * 100, 2) : 0];
+        }
+    }
+
+    // Focus keyword analysis
+    $focusCheck = null;
+    $focusKeyword = trim($focusKeyword);
+    if ($focusKeyword !== '') {
+        $fkLower = strtolower($focusKeyword);
+        $fkWords = count(explode(' ', $fkLower));
+        $fkCount = substr_count(strtolower($plain), $fkLower);
+        $fkDensity = $wordCount > 0 ? round((($fkCount * $fkWords) / $wordCount) * 100, 2) : 0;
+
+        $inTitle = preg_match('#<title[^>]*>.*?' . preg_quote($fkLower, '#') . '.*?</title>#is', strtolower($html)) === 1;
+        $inH1    = preg_match('#<h1\b[^>]*>.*?' . preg_quote($fkLower, '#') . '.*?</h1>#is', strtolower($html)) === 1;
+        $inDesc  = preg_match('#<meta[^>]+(?:name|property)=["\']description["\'][^>]+content=["\'][^"\']*' . preg_quote($fkLower, '#') . '[^"\']*["\']#is', strtolower($html)) === 1;
+        
+        $first100 = implode(' ', array_slice($words, 0, 100));
+        $inFirst100 = stripos($first100, $focusKeyword) !== false;
+
+        $inAlt = preg_match('#<img\b[^>]*\balt=["\'][^"\']*' . preg_quote($fkLower, '#') . '[^"\']*["\']#is', strtolower($html)) === 1;
+
+        $focusCheck = [
+            'keyword'     => $focusKeyword,
+            'count'       => $fkCount,
+            'density'     => $fkDensity,
+            'in_title'    => $inTitle,
+            'in_h1'       => $inH1,
+            'in_desc'     => $inDesc,
+            'in_intro'    => $inFirst100,
+            'in_alt'      => $inAlt,
+            'is_optimal'  => ($fkCount > 0 && $fkDensity >= 0.5 && $fkDensity <= 2.5),
+        ];
+    }
+
+    return [
+        'word_count'       => $wordCount,
+        'char_count'       => $charCount,
+        'sentence_count'   => $sentenceCount,
+        'paragraph_count'  => $paragraphCount,
+        'reading_time_min' => $readingTimeMin,
+        'flesch_score'     => $flesch,
+        'reading_level'    => $readingLevel,
+        'headings'         => $headings,
+        'heading_issues'   => $headingIssues,
+        'top_keywords'     => $topSingle,
+        'top_phrases'      => $topDouble,
+        'focus_check'      => $focusCheck,
+    ];
+}
+
+function cms_ping_search_engines(string $sitemapUrl): array
+{
+    $results = [];
+    $endpoints = [
+        'Google' => 'https://www.google.com/ping?sitemap=' . urlencode($sitemapUrl),
+        'Bing'   => 'https://www.bing.com/ping?sitemap=' . urlencode($sitemapUrl),
+    ];
+
+    $ctx = stream_context_create([
+        'http' => [
+            'method'     => 'GET',
+            'timeout'    => 6,
+            'user_agent' => 'A1Technovation-CMS-Ping/2.0',
+            'ignore_errors' => true,
+        ]
+    ]);
+
+    foreach ($endpoints as $engine => $endpoint) {
+        $content = @file_get_contents($endpoint, false, $ctx);
+        $statusLine = $http_response_header[0] ?? '';
+        $code = 0;
+        if (preg_match('#HTTP/\S+\s+(\d+)#', $statusLine, $m)) {
+            $code = (int) $m[1];
+        }
+        $ok = ($code >= 200 && $code < 400);
+        $results[$engine] = [
+            'endpoint' => $endpoint,
+            'code'     => $code,
+            'ok'       => $ok,
+            'message'  => $ok ? "$engine ping received (HTTP $code)" : ($code > 0 ? "$engine returned HTTP $code" : "Could not connect to $engine"),
+        ];
+    }
+
+    return $results;
+}
+
+function cms_bulk_add_redirects(string $lines): int
+{
+    $redirects = cms_get_redirects();
+    $existingMap = [];
+    foreach ($redirects as $r) {
+        $fromKey = strtolower(rtrim(trim((string) ($r['from'] ?? '')), '/'));
+        if ($fromKey !== '') {
+            $existingMap[$fromKey] = true;
+        }
+    }
+
+    $added = 0;
+    $rows = preg_split('/\r\n|\n|\r/', $lines) ?: [];
+    foreach ($rows as $row) {
+        $row = trim((string) $row);
+        if ($row === '' || str_starts_with($row, '#')) {
+            continue;
+        }
+        $parts = preg_split('/\s+/', $row);
+        if (!$parts || count($parts) < 2) {
+            continue;
+        }
+        $from = trim($parts[0]);
+        $to   = trim($parts[1]);
+        $code = isset($parts[2]) && in_array(trim($parts[2]), ['301', '302', '307', '308'], true) ? trim($parts[2]) : '301';
+
+        $key = strtolower(rtrim($from, '/'));
+        if (isset($existingMap[$key])) {
+            continue;
+        }
+
+        $redirects[] = [
+            'from'       => $from,
+            'to'         => $to,
+            'code'       => $code,
+            'created_at' => date('Y-m-d H:i:s'),
+        ];
+        $existingMap[$key] = true;
+        $added++;
+    }
+
+    if ($added > 0) {
+        cms_save_redirects($redirects);
+        try {
+            cms_write_htaccess_redirects($redirects);
+        } catch (Throwable $e) {
+            // keep going even if htaccess write failed
+        }
+        cms_log_activity('bulk_add_redirects', 'seo', null, "Added $added redirects");
+    }
+
+    return $added;
 }
 
 // ─── Extended site settings ───────────────────────────────────────────────────
